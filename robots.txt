@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /apply/
+Disallow: /ininjo/
+Disallow: /sender/
+Disallow: /unsubscribe/
+Disallow: /docs/
+
+Sitemap: https://musubi-kakeizu.vercel.app/sitemap.xml
