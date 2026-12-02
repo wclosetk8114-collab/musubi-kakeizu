@@ -4,5 +4,8 @@
     { "source": "/keiei/", "destination": "/index.html" },
     { "source": "/kojin", "destination": "/hajimari/index.html" },
     { "source": "/kojin/", "destination": "/hajimari/index.html" }
+  ],
+  "crons": [
+    { "path": "/api/line-step", "schedule": "0 11 * * *" }
   ]
 }
