@@ -1,5 +1,7 @@
 const crypto = require('crypto');
 const { readCode, PLANS, SITE, ININJO, TIMEREX, rawBody, safeEq, makeToken, reply, push, notifyAdmin } = require('./_lib');
+const store = require('./_store');
+const { askSegment, FIRST } = require('./_steps');
 
 const quick = {
   items: [
@@ -50,20 +52,54 @@ async function linkApplication(ev, userId, code, t) {
   await notifyAdmin(`【LINEとつながりました】申込番号 ${code}\n${nm}${plan ? '／' + plan.name : ''}／${card ? 'カード' : '銀行振込'}\nLINEのID：${userId}${todo}`);
 }
 
+/** 個人（スピ）／経営者 を記録して、1通目を返す */
+async function setSegment(ev, userId, seg) {
+  const cur = await store.getUser(userId);
+  const first = !(cur && cur.seg);
+  // 初めて選んだときだけ、ステップ配信をこの日から数えはじめる
+  await store.saveUser(userId, first ? { seg, segAt: new Date().toISOString(), step: 0 } : { seg });
+  await reply(ev.replyToken, [{ type: 'text', text: FIRST[seg], quickReply: quick }]);
+}
+
+/** つっちーさんが「集計」と送ったら、タイプ別の人数を返す */
+async function replyStats(ev) {
+  if (!store.enabled()) return reply(ev.replyToken, [{ type: 'text', text: '集計の保存先がまだつながっていません。' }]);
+  const users = await store.listUsers();
+  const since = (d) => users.filter((u) => Date.now() - new Date(u.segAt || u.followedAt).getTime() < d * 864e5);
+  const count = (list, seg) => list.filter((u) => (seg ? u.seg === seg : !u.seg)).length;
+  const line = (name, list) => `■ ${name}\n個人・ご家族：${count(list, 'spi')}人\n経営者：${count(list, 'keiei')}人\n未回答：${count(list)}人`;
+  const blocked = users.filter((u) => u.blocked).length;
+  return reply(ev.replyToken, [{ type: 'text', text: `【友だちの集計】\n\n${line('この7日', since(7))}\n\n${line('この30日', since(30))}\n\n${line('ぜんぶ', users)}\n\nブロック：${blocked}人\n※ 記録はこの仕組みを入れた日から` }]);
+}
+
 async function handle(ev) {
   const userId = ev.source && ev.source.userId;
   if (ev.type === 'follow') {
-    return reply(ev.replyToken, [{
+    const before = await store.getUser(userId);
+    await store.saveUser(userId, before ? { blocked: false } : { followedAt: new Date().toISOString(), step: 0 });
+    const welcome = {
       type: 'text',
-      text: '友だち追加ありがとうございます。\n結び 家系図のつっちーです。\n\n一生に一度の家系図づくりを、ご相談からお届けまでこのLINEでお手伝いします。\n\nまずは無料相談（Zoom・最大60分）で、知りたいことをお聞かせください。',
-      quickReply: quick,
-    }]);
+      text: '友だち追加ありがとうございます。\n結び 家系図のつっちーです。\n\n一生に一度の家系図づくりを、ご相談からお届けまでこのLINEでお手伝いします。',
+    };
+    // タイプをまだ聞いていない人（ストアが使えないときも）には、選んでもらう
+    if (!store.enabled() || !(before && before.seg)) return reply(ev.replyToken, [welcome, askSegment()]);
+    return reply(ev.replyToken, [{ ...welcome, quickReply: quick }]);
+  }
+  if (ev.type === 'unfollow') return store.saveUser(userId, { blocked: true });
+  if (ev.type === 'postback') {
+    const seg = ((ev.postback && ev.postback.data) || '').match(/^seg=(spi|keiei)$/);
+    if (seg) return setSegment(ev, userId, seg[1]);
+    return;
   }
   if (ev.type !== 'message' || ev.message.type !== 'text') return;
   const t = ev.message.text.trim();
   if (/^管理者ID$/.test(t)) {
     return reply(ev.replyToken, [{ type: 'text', text: `あなたのIDです：\n${userId}` }]);
   }
+  if (/^集計$/.test(t) && userId === process.env.ADMIN_LINE_USER_ID) return replyStats(ev);
+  // 個人／経営者の選びなおし（文字で送られてきたとき）
+  if (/^(個人・ご家族|経営者)として知りたい$/.test(t)) return setSegment(ev, userId, t.startsWith('経営者') ? 'keiei' : 'spi');
+  if (/^タイプを選びなおす$/.test(t)) return reply(ev.replyToken, [askSegment()]);
   const m = t.match(/申込番号[】:：\s]*(M-[A-Z0-9]{6})/);
   if (m) return linkApplication(ev, userId, m[1], t);
   if (/申込|申し込/.test(t)) return reply(ev.replyToken, [applyMessage(userId)]);
