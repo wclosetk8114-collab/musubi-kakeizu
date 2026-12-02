@@ -1,10 +1,10 @@
 /** LINEの友だちの「タイプ（スピ／経営者）」と「ステップ配信の進み具合」を覚えておく場所。
  *  Vercel Blob（非公開）に、1人1ファイルのJSONで置く。
  *
- *  BLOB_READ_WRITE_TOKEN が無いあいだは、何もしない（今のLINEの動きは止めない）。 */
+ *  Blob がプロジェクトにつながっていないあいだは、何もしない（今のLINEの動きは止めない）。 */
 
 const PREFIX = 'line/users/';
-const enabled = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+const enabled = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 let blob;
 function lib() { return blob || (blob = require('@vercel/blob')); }
