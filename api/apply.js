@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { halfActive, makeCode, LINE_ID, LINE_ADD, PLANS, ININJO, TIMEREX, rawBody, readToken, push, notifyAdmin } = require('./_lib');
 
 const { invoiceUrl } = require('./invoice');
+const { srcLabel } = require('./_src');
 const LABEL = { name: 'お名前', kana: 'ふりがな', company: '会社名', title: '役職', phone: '電話番号', email: 'メール', zip: '郵便番号', address: '住所', honseki: '本籍地（わかる範囲）', parents: 'ご両親のお名前', line: '調べたい家系', pay: 'お支払い方法', note: 'ご要望', referrer: 'ご紹介者', ref: '紹介コード' };
 
 /** 税抜の金額。紹介料はここから計算する（台帳側で 率をかける） */
@@ -65,10 +66,13 @@ module.exports = async (req, res) => {
     .map((k) => `${LABEL[k]}：${k === 'pay' ? (card ? 'カード' : PAYNAME[d.pay]) : String(d[k]).trim()}`)
     .join('\n');
 
+  // どこから来たか（LPで最初に外から来たときの記録）
+  let srcLine = '\n流入元：' + srcLabel('', '');
+  try { const sj = JSON.parse(String(d.src || '') || 'null'); if (sj) srcLine = `\n流入元：${srcLabel(sj.h, sj.u)}（最初に見たページ：${String(sj.p || '').slice(0, 60)}）`; } catch {}
   const refCode = String(d.ref || '').trim().toUpperCase();
   const refLine = (String(d.referrer||'').trim() || refCode)
     ? `\n★紹介あり：${String(d.referrer||'').trim()}${refCode ? ' / ' + refCode : ''}` : '';
-  await notifyAdmin(`【新しいお申込み】申込番号 ${code}${refLine}\nプラン：${plan.name} ${plan.price}\n${summary}\nLINE連携：${userId ? 'あり' : 'なし'}\n\n▼委任状の印刷：${ININJO}\n（「運営用」の欄にこの通知を貼り付けると、自動で入ります）${invUrl ? '\n\n▼お送りした請求書：' + invUrl : ''}`);
+  await notifyAdmin(`【新しいお申込み】申込番号 ${code}${refLine}${srcLine}\nプラン：${plan.name} ${plan.price}\n${summary}\nLINE連携：${userId ? 'あり' : 'なし'}\n\n▼委任状の印刷：${ININJO}\n（「運営用」の欄にこの通知を貼り付けると、自動で入ります）${invUrl ? '\n\n▼お送りした請求書：' + invUrl : ''}`);
 
   // 紹介の台帳に残す。入金の確認と紹介料の計算は、運営コンソールの「紹介料」で行う
   await logReferral(refCode, d.plan, d.name, d.email);

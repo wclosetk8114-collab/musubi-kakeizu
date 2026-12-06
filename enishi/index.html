@@ -301,5 +301,6 @@ footer img{width:70px;margin:0 auto 10px}
 <div class="fixed"><a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">公式LINEで詳しく見る</a></div>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<script>/* アクセス記録（毎朝のLINE集計用）と、最初にどこから来たかを覚える */(function(){try{var ls=localStorage,h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(/musubi-kakeizu/.test(h))h='';var u=new URLSearchParams(location.search).get('utm_source')||'';var v=ls.getItem('musubi.vid');if(!v){v=Math.random().toString(36).slice(2,12);ls.setItem('musubi.vid',v)}if((h||u)&&!ls.getItem('musubi.src'))ls.setItem('musubi.src',JSON.stringify({h:h,u:u,p:location.pathname,at:Date.now()}));var b=JSON.stringify({p:location.pathname,r:h,u:u,d:/Mobi|Android|iPhone/.test(navigator.userAgent)?'m':'pc',v:v});if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));else fetch('/api/track',{method:'POST',body:b,keepalive:true})}catch(e){}})();</script>
 </body>
 </html>
