@@ -21,7 +21,8 @@ module.exports = async (req, res) => {
     const name = (s.customer_details && s.customer_details.name) || '';
     const amount = (s.amount_total || 0).toLocaleString('ja-JP');
     // 金額からプランを当てる（通知を見ただけで、特別価格か通常か分かるように）
-    const hit = Object.values(PLANS).find((p) => p.price.includes(`税込${amount}円`));
+    const hit = Object.values(PLANS).find((p) => p.plink && p.plink === s.payment_link)
+      || Object.values(PLANS).find((p) => !p.plink && p.price.includes(`税込${amount}円`));
     await notifyAdmin(`【お支払い完了】\n${name}さま　${amount}円（税込）${hit ? '\nプラン：' + hit.name : ''}\nメール：${(s.customer_details && s.customer_details.email) || ''}\n${/^M-/.test(userId || '') ? '申込番号：' + userId + '（LINEで番号が届くとつながります）' : 'LINE連携：' + (userId ? 'あり' : 'なし')}\n\n▼次は委任状の郵送です：${ININJO}`);
     if (userId && /^U[0-9a-f]{32}$/.test(userId)) {
       await push(userId, [{

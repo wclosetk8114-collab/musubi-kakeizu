@@ -3,7 +3,7 @@ const { SITE, PLANS } = require('./_lib');
 
 /** 請求書。申込みのときに署名つきのリンクを作り、開くとその場で請求書を表示する（印刷→PDF保存できる）。
  *  中身はリンクに入っていて、署名が合わないと表示しない（金額や宛名を書きかえられないように）。 */
-const NET = { hajimari: 69800, hikitoki: 98000, tsumugi: 198000, entry: 150000, standard: 398000, heritage: 500000, monitor: 300000, standard_half: 199000, heritage_half: 250000 };
+const NET = { hajimari: 69800, hikitoki: 98000, tsumugi: 198000, entry: 150000, standard: 398000, heritage: 500000, monitor: 300000, standard_half: 199000, heritage_half: 250000, art: 500000 };
 const DESC = {
   hajimari: '直系4代前までの家系図／PDF納品',
   hikitoki: '直系4代前まで／和紙印刷A3＋PDF／解説書',
@@ -14,6 +14,7 @@ const DESC = {
   monitor: 'スタンダードプランの内容（モニター価格・お届け後にご感想をいただく条件）',
   standard_half: '5〜7代前までの調査／A3証書ファイル／解説書／ポイント解説（Zoom約90分）／動画（約1分半）（特別価格）',
   heritage_half: 'スタンダードの内容＋家紋の額装＋ヒストリー動画（約3分）（特別価格）',
+  art: '畳一枚分の和紙に家系図を筆で直筆・額装してお届け＋家系図の解説',
 };
 
 const sig = (s) => crypto.createHmac('sha256', process.env.APP_SECRET || '').update('inv:' + s).digest('hex').slice(0, 24);

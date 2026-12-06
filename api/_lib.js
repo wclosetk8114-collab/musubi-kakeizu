@@ -15,6 +15,8 @@ const PLANS = {
   // 特別価格（半額）。特別ページ /tokubetsu/ と /apply/tokubetsu/ からだけ選べる。表には出さない
   standard_half: { name: 'スタンダードプラン（特別価格）', price: '199,000円（税別・税込218,900円）', link: 'https://buy.stripe.com/aFacN5fFRcSBgnY53m6g80S' },
   heritage_half: { name: '継承プラン（特別価格）',         price: '250,000円（税別・税込275,000円）', link: 'https://buy.stripe.com/28EeVdbpB8Cl9ZAeDW6g80T' },
+  // オプション：家系図アート（畳一枚分の和紙に筆で直筆・額装・解説つき）。継承プランと税込額が同じなので、通知は決済リンクIDで見分ける
+  art: { name: '家系図アート（オプション）', price: '500,000円（税別・税込550,000円）', link: 'https://buy.stripe.com/28EeVd0KX5q94Fg2Ve6g80W', plink: 'plink_1UjVflGV1dNJ9MiqYmJQE7Fq' },
 };
 
 async function rawBody(req) {
@@ -57,7 +59,7 @@ const notifyAdmin = (text) => push(process.env.ADMIN_LINE_USER_ID, [{ type: 'tex
  *  お客さまが番号だけをLINEに打ってきても、どのプラン・どの払い方かがわかる。 */
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 // 並びを変えると、発行済みの申込番号が読めなくなる。足すときは必ず末尾に
-const PLAN_KEYS = ['hajimari', 'hikitoki', 'tsumugi', 'entry', 'standard', 'heritage', 'monitor', 'standard_half', 'heritage_half'];
+const PLAN_KEYS = ['hajimari', 'hikitoki', 'tsumugi', 'entry', 'standard', 'heritage', 'monitor', 'standard_half', 'heritage_half', 'art'];
 function codeCheck(body) { return ABC[crypto.createHmac('sha256', process.env.APP_SECRET || '').update('code:' + body).digest()[0] % ABC.length]; }
 function makeCode(planKey, invoice) {
   const i = PLAN_KEYS.indexOf(planKey);
