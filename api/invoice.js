@@ -14,7 +14,7 @@ const DESC = {
   monitor: 'スタンダードプランの内容（モニター価格・お届け後にご感想をいただく条件）',
   standard_half: '5〜7代前までの調査／A3証書ファイル／解説書／ポイント解説（Zoom約90分）／動画（約1分半）（特別価格）',
   heritage_half: 'スタンダードの内容＋家紋の額装＋ヒストリー動画（約3分）（特別価格）',
-  art: '畳一枚分の和紙に家系図を筆で直筆・額装してお届け＋家系図の解説',
+  art: '5〜7代前まで／畳一枚分の和紙に筆で直筆・額装／解説書／ポイント解説（Zoom約90分）',
 };
 
 const sig = (s) => crypto.createHmac('sha256', process.env.APP_SECRET || '').update('inv:' + s).digest('hex').slice(0, 24);
