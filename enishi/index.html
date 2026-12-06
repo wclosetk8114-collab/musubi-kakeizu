@@ -154,6 +154,7 @@ footer img{width:70px;margin:0 auto 10px}
   footer{padding-bottom:100px}
 }
 </style>
+<script>/* 紹介リンク（?by=名前 / ?ref=P-コード）を覚えて、申し込みフォームに入れる */(function(){try{var q=new URLSearchParams(location.search);var c=q.get("ref")||"";if(/^P-[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem("musubi.ref",c.toUpperCase());var by=(q.get("by")||"").trim().slice(0,40);if(by)localStorage.setItem("musubi.by",by);}catch(e){}})();</script>
 </head>
 <body>
 

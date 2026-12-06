@@ -77,6 +77,19 @@ async function replyStats(ev) {
   return reply(ev.replyToken, [{ type: 'text', text: `【友だちの集計】\n\n${line('この7日', since(7))}\n\n${line('この30日', since(30))}\n\n${line('ぜんぶ', users)}\n\nブロック：${blocked}人\n※ 記録はこの仕組みを入れた日から` }]);
 }
 
+const PARTNER_INFO = 'パートナーへのご興味、ありがとうございます！\n結び 家系図のつっちーです。\n\n■ しくみ\n・あなた専用の紹介リンクを、知り合いに送るだけ\n・ご説明・ご相談・お申込みの手続きは、すべてつっちーが担当します\n・ご成約になったら、成約金額（税別）の30％をお渡しします（お客さまのお支払い完了後）\n\n■ パートナーの特典\n・あなた自身の家系図を、モニター価格でおつくりできます\n・登録・年会費は無料です\n\n▼ 専用リンクの受け取り方\nこのLINEに、次のように「パートナー：お名前（フルネーム）」と送ってください。\n\n例）パートナー：結び 花子\n\nすぐに、あなた専用の紹介リンクが届きます。';
+
+/** 「パートナー：お名前」が届いたら、その人専用の紹介リンクを返す */
+async function sendPartnerLinks(ev, userId, name) {
+  const by = encodeURIComponent(name);
+  if (store.enabled()) await store.saveUser(userId, { partner: name, partnerAt: new Date().toISOString() });
+  await reply(ev.replyToken, [
+    { type: 'text', text: `${name}さん、ご登録ありがとうございます！\nあなた専用の紹介リンクです。\n\n▼ 経営者の方に送るとき\n${SITE}/keiei/?by=${by}\n\n▼ ご家族・ご先祖さまに関心のある方に送るとき\n${SITE}/enishi/?by=${by}\n\nこのリンクから申し込まれると、自動で「${name}さんのご紹介」として記録されます。` },
+    { type: 'text', text: '■ 送るときのひとこと例\n「戸籍をたどって、本格的な家系図をつくってくれるサービスがあるよ。ご先祖さまのことを知れて、すごくいいよ」\n\nご紹介いただいたあとの説明やご相談は、すべてつっちーが担当します。わからないことがあれば、いつでもこのLINEに送ってください。' },
+  ]);
+  return notifyAdmin(`【パートナー登録】${name}さん\nLINEのID：${userId}\n経営者向け：${SITE}/keiei/?by=${by}\nスピ向け：${SITE}/enishi/?by=${by}`);
+}
+
 async function handle(ev) {
   const userId = ev.source && ev.source.userId;
   if (ev.type === 'follow') {
@@ -150,6 +163,13 @@ async function handle(ev) {
       { type: 'action', action: { type: 'message', label: '個人・ご家族の方', text: '料金（個人・ご家族の方）' } },
     ] } }]);
   }
+  // 紹介パートナー：チラシのQRから「パートナー希望」→ 仕組みの案内／「パートナー：お名前」→ 専用リンクを発行
+  if (/^(紹介)?パートナー(希望|登録|募集|になりたい)?$/.test(t)) {
+    await reply(ev.replyToken, [{ type: 'text', text: PARTNER_INFO }]);
+    return notifyAdmin(`【パートナー希望が届きました】\nLINEのID：${userId}\n（お名前が届くと、専用リンクを自動で送ります）`);
+  }
+  const pm = t.match(/^(?:紹介)?パートナー(?:登録)?\s*[：:]\s*(.{1,30})$/);
+  if (pm) return sendPartnerLinks(ev, userId, pm[1].trim());
   // 登録特典：苗字が送られてきたら、その苗字に多い家紋と解説を返す
   const km = kamonMessages(t);
   if (km) return reply(ev.replyToken, km);
