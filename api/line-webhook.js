@@ -2,12 +2,14 @@ const crypto = require('crypto');
 const { halfActive, readCode, PLANS, SITE, ININJO, TIMEREX, rawBody, safeEq, makeToken, reply, push, notifyAdmin } = require('./_lib');
 const store = require('./_store');
 const { askSegment, FIRST } = require('./_steps');
+const { kamonMessages, KAMON_GUIDE, KAMON_GIFT } = require('./_kamon');
 
 const quick = {
   items: [
     { type: 'action', action: { type: 'uri', label: '無料相談を予約', uri: TIMEREX } },
     { type: 'action', action: { type: 'message', label: 'お申込み', text: '申込み' } },
     { type: 'action', action: { type: 'message', label: '料金を見る', text: '料金' } },
+    { type: 'action', action: { type: 'message', label: '家紋を調べる', text: '家紋を調べる' } },
     { type: 'action', action: { type: 'message', label: '委任状について', text: '委任状' } },
   ],
 };
@@ -82,8 +84,9 @@ async function handle(ev) {
       text: '友だち追加ありがとうございます。\n結び 家系図のつっちーです。\n\n一生に一度の家系図づくりを、ご相談からお届けまでこのLINEでお手伝いします。',
     };
     // タイプをまだ聞いていない人（ストアが使えないときも）には、選んでもらう
-    if (!store.enabled() || !(before && before.seg)) return reply(ev.replyToken, [welcome, askSegment()]);
-    return reply(ev.replyToken, [{ ...welcome, quickReply: quick }]);
+    // 登録特典（苗字を送ると家紋が届く）の案内をいっしょに出す
+    if (!store.enabled() || !(before && before.seg)) return reply(ev.replyToken, [welcome, KAMON_GIFT, askSegment()]);
+    return reply(ev.replyToken, [welcome, { ...KAMON_GIFT, quickReply: quick }]);
   }
   if (ev.type === 'unfollow') return store.saveUser(userId, { blocked: true });
   if (ev.type === 'postback') {
@@ -102,6 +105,7 @@ async function handle(ev) {
   if (/^タイプを選びなおす$/.test(t)) return reply(ev.replyToken, [askSegment()]);
   const m = t.match(/申込番号[】:：\s]*(M-[A-Z0-9]{6})/);
   if (m) return linkApplication(ev, userId, m[1], t);
+  if (/^家紋(を)?(調べる|調べたい|しらべる|知りたい)?$|^登録特典$/.test(t)) return reply(ev.replyToken, [{ ...KAMON_GUIDE, quickReply: quick }]);
   if (/申込|申し込/.test(t)) return reply(ev.replyToken, [applyMessage(userId)]);
   if (/相談|予約/.test(t)) {
     return reply(ev.replyToken, [{ type: 'text', text: `無料相談はこちらからご予約いただけます（Zoom・最大60分）。\n${TIMEREX}`, quickReply: quick }]);
@@ -129,6 +133,9 @@ async function handle(ev) {
       { type: 'action', action: { type: 'message', label: '個人・ご家族の方', text: '料金（個人・ご家族の方）' } },
     ] } }]);
   }
+  // 登録特典：苗字が送られてきたら、その苗字に多い家紋と解説を返す
+  const km = kamonMessages(t);
+  if (km) return reply(ev.replyToken, km);
   await notifyAdmin(`【LINEメッセージ】\n${t}`);
 }
 
