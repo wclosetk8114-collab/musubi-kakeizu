@@ -75,4 +75,8 @@ function readCode(code) {
 
 const ININJO = `${SITE}/ininjo/`;
 
-module.exports = { makeCode, readCode, LINE_ID, LINE_ADD, SITE, ININJO, TIMEREX, PLANS, rawBody, safeEq, makeToken, readToken, reply, push, notifyAdmin };
+/** 特別価格（半額）の受付期限。2026年12月31日 23:59（日本時間）まで。過ぎると申込み・LINEの案内から自動で消える */
+const HALF_UNTIL = Date.parse('2027-01-01T00:00:00+09:00');
+const halfActive = () => Date.now() < HALF_UNTIL;
+
+module.exports = { HALF_UNTIL, halfActive, makeCode, readCode, LINE_ID, LINE_ADD, SITE, ININJO, TIMEREX, PLANS, rawBody, safeEq, makeToken, readToken, reply, push, notifyAdmin };

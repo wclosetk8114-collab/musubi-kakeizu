@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { makeCode, LINE_ID, LINE_ADD, PLANS, ININJO, TIMEREX, rawBody, readToken, push, notifyAdmin } = require('./_lib');
+const { halfActive, makeCode, LINE_ID, LINE_ADD, PLANS, ININJO, TIMEREX, rawBody, readToken, push, notifyAdmin } = require('./_lib');
 
 const { invoiceUrl } = require('./invoice');
 const LABEL = { name: 'お名前', kana: 'ふりがな', company: '会社名', title: '役職', phone: '電話番号', email: 'メール', zip: '郵便番号', address: '住所', honseki: '本籍地（わかる範囲）', parents: 'ご両親のお名前', line: '調べたい家系', pay: 'お支払い方法', note: 'ご要望', referrer: 'ご紹介者', ref: '紹介コード' };
@@ -43,6 +43,7 @@ module.exports = async (req, res) => {
     if (!String(d[k] || '').trim()) return res.status(400).json({ error: `${LABEL[k]}を入力してください。` });
   }
   if (!plan) return res.status(400).json({ error: 'プランを選んでください。' });
+  if (/_half$/.test(d.plan) && !halfActive()) return res.status(400).json({ error: '特別価格の受付は2026年12月31日で終了しました。通常価格でのお申込みは https://musubi-kakeizu.vercel.app/apply/ からお願いします。' });
   if (!d.agree) return res.status(400).json({ error: '個人情報の取り扱いへの同意にチェックを入れてください。' });
 
   const card = d.pay !== 'invoice';
