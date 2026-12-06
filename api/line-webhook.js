@@ -3,7 +3,7 @@ const { halfActive, readCode, PLANS, SITE, ININJO, TIMEREX, rawBody, safeEq, mak
 const store = require('./_store');
 const { askSegment, FIRST } = require('./_steps');
 const { kamonMessages, KAMON_GUIDE, KAMON_GIFT } = require('./_kamon');
-const { GIFTS, giftsFor, shindan, machiuke, kakun } = require('./_tokuten');
+const { giftMenu, shindan, machiuke, kakun } = require('./_tokuten');
 
 const quick = {
   items: [
@@ -63,8 +63,7 @@ async function setSegment(ev, userId, seg) {
   // 初めて選んだときだけ、ステップ配信をこの日から数えはじめる
   await store.saveUser(userId, first ? { seg, segAt: new Date().toISOString(), step: 0 } : { seg });
   // 1通目のあとに、タイプ別の登録特典（診断＋待ち受け／家訓シート）を届ける
-  const gifts = GIFTS[seg];
-  await reply(ev.replyToken, [{ type: 'text', text: FIRST[seg] }, ...gifts.slice(0, -1), { ...gifts[gifts.length - 1], quickReply: quick }]);
+  await reply(ev.replyToken, [{ type: 'text', text: FIRST[seg] }, { ...giftMenu(seg), quickReply: quick }]);
 }
 
 /** つっちーさんが「集計」と送ったら、タイプ別の人数を返す */
@@ -89,8 +88,9 @@ async function handle(ev) {
     };
     // タイプをまだ聞いていない人（ストアが使えないときも）には、選んでもらう
     // 登録特典（苗字を送ると家紋が届く）の案内をいっしょに出す
-    if (!store.enabled() || !(before && before.seg)) return reply(ev.replyToken, [welcome, KAMON_GIFT, askSegment()]);
-    return reply(ev.replyToken, [welcome, { ...KAMON_GIFT, quickReply: quick }]);
+    // タイプを選んでもらうと、その人向けの特典メニューが1通で届く
+    if (!store.enabled() || !(before && before.seg)) return reply(ev.replyToken, [welcome, askSegment('選んでいただくと、登録特典をお届けします。\n\n')]);
+    return reply(ev.replyToken, [welcome, { ...giftMenu(before.seg), quickReply: quick }]);
   }
   if (ev.type === 'unfollow') return store.saveUser(userId, { blocked: true });
   if (ev.type === 'postback') {
@@ -113,8 +113,7 @@ async function handle(ev) {
   // 登録特典の一覧（タイプがわかればその人向け、まだなら全部）
   if (/^(登録)?特典$/.test(t)) {
     const cur = store.enabled() ? await store.getUser(userId) : null;
-    const g = giftsFor(cur && cur.seg);
-    return reply(ev.replyToken, [KAMON_GIFT, ...g.slice(0, -1), { ...g[g.length - 1], quickReply: quick }]);
+    return reply(ev.replyToken, [{ ...giftMenu(cur && cur.seg), quickReply: quick }]);
   }
   // 診断ページの「結果をLINEで伝える」から届いたメッセージ
   if (/^さかのぼり診断の結果/.test(t)) {

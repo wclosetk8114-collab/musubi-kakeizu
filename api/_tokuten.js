@@ -39,6 +39,21 @@ const kakun = {
   },
 };
 
+/** 特典を1通にまとめたメニュー（ボタンは最大4つ）。タイプで3つ目を出し分け、まだなら両方 */
+function giftMenu(seg) {
+  const acts = [
+    { type: 'message', label: '苗字から家紋を調べる', text: '家紋を調べる' },
+    { type: 'uri', label: '何代さかのぼれる？診断', uri: URL_SHINDAN },
+  ];
+  if (seg !== 'keiei') acts.push({ type: 'uri', label: '家紋の待ち受けをつくる', uri: URL_MACHIUKE });
+  if (seg !== 'spi') acts.push({ type: 'uri', label: '家訓づくりシート', uri: URL_KAKUN });
+  return {
+    type: 'template',
+    altText: '【登録特典】気になるものをタップしてください',
+    template: { type: 'buttons', text: '【登録特典】\nご登録ありがとうございます。気になるものをタップしてください。', actions: acts },
+  };
+}
+
 /** タイプを選んだ直後に届ける特典 */
 const GIFTS = {
   spi: [shindan, machiuke],
@@ -48,4 +63,4 @@ const GIFTS = {
 /** 「登録特典」と送られたとき（タイプ未回答なら全部） */
 const giftsFor = (seg) => (GIFTS[seg] || [shindan, machiuke, kakun]);
 
-module.exports = { GIFTS, giftsFor, shindan, machiuke, kakun, URL_MACHIUKE };
+module.exports = { giftMenu, GIFTS, giftsFor, shindan, machiuke, kakun, URL_MACHIUKE };
