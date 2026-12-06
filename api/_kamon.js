@@ -37,6 +37,11 @@ function bubble(name, key) {
         { type: 'text', text: k.story, size: 'xs', color: '#4A4F63', wrap: true, margin: 'md' },
       ],
     },
+    // 登録特典：この紋でそのままスマホの待ち受けをつくれる
+    footer: {
+      type: 'box', layout: 'vertical', backgroundColor: '#FFFFFF', paddingTop: 'none',
+      contents: [{ type: 'button', style: 'secondary', height: 'sm', color: '#EFE6D2', action: { type: 'uri', label: 'この紋で待ち受けをつくる', uri: `${SITE}/tokuten/machiuke/?n=${encodeURIComponent(name)}&k=${key}` } }],
+    },
   };
 }
 
@@ -83,6 +88,6 @@ function kamonMessages(text) {
 const KAMON_GUIDE = { type: 'text', text: '苗字を送ってください。その苗字に多い家紋と、紋の意味・由来をお届けします。\n\n例：佐藤' };
 
 /** 友だち追加のときに添える特典の案内 */
-const KAMON_GIFT = { type: 'text', text: '【登録特典】\nあなたの苗字を、このトークに送ってみてください。\nその苗字に多い家紋と、紋に込められた意味・由来をお届けします。\n\n例：佐藤' };
+const KAMON_GIFT = { type: 'text', text: '【登録特典】\nあなたの苗字を、このトークに送ってみてください。\nその苗字に多い家紋と、紋に込められた意味・由来をお届けします。気に入った紋は、スマホの待ち受けにもできます。\n\n例：佐藤' };
 
 module.exports = { kamonMessages, pickName, KAMON_GUIDE, KAMON_GIFT };

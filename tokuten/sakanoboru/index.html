@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>あなたの家は何代さかのぼれる？かんたん診断｜結び 家系図</title>
+<meta name="description" content="結び 家系図 公式LINEご登録特典。4つの質問に答えるだけで、戸籍で何代前のご先祖さままでたどれそうかの目安がわかります。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--ink:#1C2340;--gold:#AD8A3F;--gold2:#8A6D2E;--sub:#5A5F72;--line:#E3DCCB;--mincho:'Shippori Mincho',serif;--goth:'Zen Kaku Gothic New',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--goth);-webkit-text-size-adjust:100%}
+body{min-height:100vh;position:relative;overflow-x:hidden}
+.ink{position:fixed;left:0;right:0;bottom:0;height:42vh;pointer-events:none;z-index:0;opacity:.9}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 22px 120px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mincho);font-size:13px;letter-spacing:.3em;color:var(--gold2)}
+.brand:before,.brand:after{content:"";width:28px;height:1px;background:var(--gold)}
+.tag{display:block;width:max-content;margin:22px auto 0;font-size:11px;letter-spacing:.2em;color:var(--gold2);border:1px solid var(--gold);padding:4px 12px}
+h1{font-family:var(--mincho);font-weight:700;font-size:28px;line-height:1.55;text-align:center;margin:16px 0 14px;letter-spacing:.04em}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{font-family:var(--mincho);font-size:15px;line-height:2;text-align:center;color:var(--sub)}
+.btn{display:block;width:100%;border:0;cursor:pointer;font-family:var(--mincho);font-weight:700;font-size:17px;letter-spacing:.12em;padding:18px;background:linear-gradient(135deg,#C2A15A,#9A7B3F);color:#fff;border-radius:2px;box-shadow:0 6px 18px rgba(154,123,63,.25);text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);box-shadow:none;font-size:15px}
+.start{margin-top:34px}
+.screen{display:none;animation:fade .5s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.prog{display:flex;gap:6px;margin:26px 0 22px}
+.prog i{flex:1;height:3px;background:var(--line)}
+.prog i.on{background:var(--gold)}
+.qn{font-family:var(--mincho);color:var(--gold2);font-size:13px;letter-spacing:.2em}
+.q{font-family:var(--mincho);font-size:21px;font-weight:700;line-height:1.6;margin:8px 0 6px}
+.qs{font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{background:#fff;border:1px solid var(--line);padding:15px 14px;font-family:var(--mincho);font-size:16px;color:var(--ink);text-align:left;cursor:pointer;border-radius:2px;transition:.15s}
+.opt:active,.opt:hover{border-color:var(--gold);background:#FCFAF4}
+.back{display:inline-block;margin-top:18px;font-size:13px;color:var(--sub);background:none;border:0;cursor:pointer;text-decoration:underline}
+.res-card{background:#fff;border:1px solid var(--line);padding:30px 22px;margin-top:22px;text-align:center;position:relative}
+.res-card:before{content:"";position:absolute;inset:6px;border:1px solid rgba(173,138,63,.35);pointer-events:none}
+.res-k{font-family:var(--mincho);font-size:14px;color:var(--sub);letter-spacing:.1em}
+.res-big{font-family:var(--mincho);font-weight:800;font-size:52px;color:var(--ink);line-height:1.2;margin:8px 0}
+.res-big small{font-size:22px;font-weight:700}
+.res-era{font-family:var(--mincho);font-size:15px;line-height:1.9;color:var(--ink)}
+.res-era b{color:var(--gold2)}
+.tree{margin:22px auto 4px;display:block;width:100%;max-width:340px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fact{background:#fff;border:1px solid var(--line);padding:16px 10px;text-align:center}
+.fact .n{font-family:var(--mincho);font-weight:800;font-size:26px;color:var(--gold2)}
+.fact .l{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.msg{font-family:var(--mincho);font-size:15px;line-height:2;margin:24px 0 6px}
+.note{background:rgba(255,255,255,.7);border-left:3px solid var(--gold);padding:12px 14px;font-size:13px;line-height:1.85;color:var(--sub);margin-top:14px}
+.cta{margin-top:28px;display:grid;gap:12px}
+.cta p{font-family:var(--mincho);text-align:center;font-size:14px;line-height:1.9}
+.foot{text-align:center;font-size:11px;color:var(--sub);margin-top:36px;line-height:1.8}
+</style>
+</head>
+<body>
+<svg class="ink" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<filter id="b1"><feGaussianBlur stdDeviation="3"/></filter><filter id="b2"><feGaussianBlur stdDeviation="1.4"/></filter>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2340" stop-opacity=".16"/><stop offset="1" stop-color="#1C2340" stop-opacity="0"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2340" stop-opacity=".28"/><stop offset="1" stop-color="#1C2340" stop-opacity="0"/></linearGradient>
+</defs>
+<path filter="url(#b1)" fill="url(#g1)" d="M0 190 C40 150 70 160 100 130 C130 100 150 120 175 140 C200 160 225 110 260 95 C295 80 320 130 350 140 C375 148 390 135 400 130 L400 300 L0 300Z"/>
+<path filter="url(#b2)" fill="url(#g2)" d="M0 240 C30 215 60 200 95 205 C130 210 145 180 180 175 C210 171 230 200 260 205 C290 210 320 185 350 190 C375 194 390 210 400 215 L400 300 L0 300Z"/>
+<circle cx="318" cy="70" r="26" fill="#AD8A3F" opacity=".12"/>
+</svg>
+
+<div class="wrap">
+  <div class="brand">結び 家系図</div>
+
+  <!-- はじめ -->
+  <section class="screen on" id="s0">
+    <span class="tag">公式LINE ご登録特典</span>
+    <h1>あなたの家は<br><em>何代前</em>まで<br>さかのぼれる？</h1>
+    <p class="lead">4つの質問に答えるだけ。<br>戸籍でたどれそうなご先祖さまの<br>目安がわかります。</p>
+    <button class="btn start" onclick="go(1)">診断をはじめる</button>
+    <p class="foot">所要時間 約30秒／お名前などの入力はありません</p>
+  </section>
+
+  <!-- Q1 -->
+  <section class="screen" id="s1">
+    <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="qn">質問 1</p>
+    <p class="q">あなたが生まれたのは？</p>
+    <p class="qs">いちばん近い年代を選んでください。</p>
+    <div class="opts two" data-k="born">
+      <button class="opt" data-v="1945">1940年代</button><button class="opt" data-v="1955">1950年代</button>
+      <button class="opt" data-v="1965">1960年代</button><button class="opt" data-v="1975">1970年代</button>
+      <button class="opt" data-v="1985">1980年代</button><button class="opt" data-v="1995">1990年代</button>
+      <button class="opt" data-v="2005">2000年以降</button><button class="opt" data-v="1935">1930年代以前</button>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="screen" id="s2">
+    <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <p class="qn">質問 2</p>
+    <p class="q">たどりたい家の<br>ふるさと（本籍・出身）は？</p>
+    <p class="qs">お父さま（またはお母さま）の家がもともと暮らしていた地域です。</p>
+    <div class="opts two" data-k="area">
+      <button class="opt" data-v="hokkaido">北海道</button><button class="opt" data-v="tohoku">東北</button>
+      <button class="opt" data-v="kanto">関東</button><button class="opt" data-v="tokyo">東京23区</button>
+      <button class="opt" data-v="chubu">中部・北陸</button><button class="opt" data-v="kinki">近畿</button>
+      <button class="opt" data-v="chugoku">中国・四国</button><button class="opt" data-v="kyushu">九州</button>
+      <button class="opt" data-v="okinawa">沖縄</button><button class="opt" data-v="unknown">わからない</button>
+    </div>
+    <button class="back" onclick="go(1)">← もどる</button>
+  </section>
+
+  <!-- Q3 -->
+  <section class="screen" id="s3">
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="qn">質問 3</p>
+    <p class="q">お名前がわかる<br>いちばん古いご先祖さまは？</p>
+    <p class="qs">今、ご家族のあいだでわかっている範囲で大丈夫です。</p>
+    <div class="opts" data-k="known">
+      <button class="opt" data-v="1">両親まで</button>
+      <button class="opt" data-v="2">祖父母まで</button>
+      <button class="opt" data-v="3">曽祖父母（ひいおじいさん・ひいおばあさん）まで</button>
+      <button class="opt" data-v="4">それより前もわかる</button>
+    </div>
+    <button class="back" onclick="go(2)">← もどる</button>
+  </section>
+
+  <!-- Q4 -->
+  <section class="screen" id="s4">
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <p class="qn">質問 4</p>
+    <p class="q">ご家族のお墓や仏壇は<br>今もありますか？</p>
+    <p class="qs">お墓・位牌・過去帳は、戸籍とあわせてご先祖さまを知る手がかりになります。</p>
+    <div class="opts" data-k="haka">
+      <button class="opt" data-v="both">お墓も仏壇もある</button>
+      <button class="opt" data-v="one">どちらかはある</button>
+      <button class="opt" data-v="none">ない・わからない</button>
+    </div>
+    <button class="back" onclick="go(3)">← もどる</button>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="s5">
+    <span class="tag">診断結果</span>
+    <div class="res-card">
+      <p class="res-k">戸籍でたどれそうなのは</p>
+      <p class="res-big" id="rGen"></p>
+      <p class="res-era" id="rEra"></p>
+      <svg class="tree" id="rTree" viewBox="0 0 340 150"></svg>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="n" id="rPeople"></div><div class="l">その代の<br>ご先祖さまの人数</div></div>
+      <div class="fact"><div class="n" id="rNew"></div><div class="l">今わかる代より<br>さらに前へ</div></div>
+    </div>
+    <p class="msg" id="rMsg"></p>
+    <div id="rNotes"></div>
+    <div class="cta">
+      <p>戸籍の取り寄せから家系図の完成まで、<br>結び 家系図が代わりに行います。</p>
+      <a class="btn" href="https://musubi-kakeizu.vercel.app/">結び 家系図を見てみる</a>
+      <a class="btn ghost" id="rLine" href="#">結果をLINEで伝える</a>
+      <button class="back" style="margin:4px auto 0;display:block" onclick="reset()">もう一度診断する</button>
+    </div>
+    <p class="foot">※ この結果は、一般的な戸籍の残り方から出した目安です。実際にどこまでたどれるかは、取り寄せてみるまでわかりません。</p>
+  </section>
+
+  <p class="foot">結び 家系図｜つっちー</p>
+</div>
+
+<script>
+const A={};
+const ERAS=[[1789,'寛政'],[1801,'享和'],[1804,'文化'],[1818,'文政'],[1830,'天保'],[1844,'弘化'],[1848,'嘉永'],[1854,'安政'],[1860,'万延'],[1861,'文久'],[1864,'元治'],[1865,'慶応'],[1868,'明治'],[1912,'大正']];
+const era=y=>{let e='寛政以前';for(const[s,n]of ERAS)if(y>=s)e=n;return e;};
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+function reset(){for(const k in A)delete A[k];go(0);}
+document.querySelectorAll('.opts').forEach(box=>{
+  box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;A[box.dataset.k]=b.dataset.v;
+    const next={born:2,area:3,known:4,haka:5}[box.dataset.k];if(next===5)result();go(next);});
+});
+function result(){
+  const b=+A.born, known=+A.known;
+  // 明治19年式戸籍（1886年〜）に載る一番古い人は、おおむね1800〜1850年ごろ生まれ。1代＝約27年で数える
+  let lo=Math.floor((b-1850)/27), hi=Math.floor((b-1800)/27);
+  const notes=[];
+  if(A.area==='okinawa'){lo-=2;hi-=1;notes.push('沖縄は、戦争で多くの戸籍が失われ、戦後につくり直された地域です。古い記録が残っていないこともあるため、少し控えめな目安にしています。');}
+  if(A.area==='tokyo')notes.push('東京23区は、空襲で戸籍が焼けた区もあります。ただ、多くは法務局の控えなどから復元されています。');
+  if(A.area==='hokkaido')notes.push('北海道のご先祖さまは、明治以降に本州などから渡った方が多くいます。戸籍は、渡ってくる前のふるさとまでたどれます。');
+  if(A.area==='unknown')notes.push('ふるさとがわからなくても大丈夫です。戸籍をさかのぼると、本籍の移り変わりもあわせてわかります。');
+  lo=Math.max(2,lo);hi=Math.max(lo+1,Math.min(hi,8));
+  const year=b-hi*27;
+  document.getElementById('rGen').innerHTML=`${lo}<small>〜</small>${hi}<small>代前</small>`;
+  document.getElementById('rEra').innerHTML=`いちばん古いご先祖さまは<br><b>${era(year)}のころ（${Math.round(year/10)*10}年ごろ）</b>の<br>生まれかもしれません`;
+  document.getElementById('rPeople').textContent=(2**hi).toLocaleString()+'人';
+  const add=Math.max(1,hi-known);
+  document.getElementById('rNew').textContent='あと'+add+'代';
+  document.getElementById('rMsg').innerHTML=`今わかっているのは${['','両親','祖父母','曽祖父母','曽祖父母より前'][known]}まで。<br>戸籍をたどれば、<b>まだ名前も知らないご先祖さま</b>に出会えるかもしれません。`;
+  if(A.haka==='both'||A.haka==='one')notes.push('お墓や仏壇があるなら、墓石の名前・位牌・過去帳も大切な手がかりです。戸籍とあわせると、ご先祖さまの姿がより鮮やかになります。');
+  notes.push('古い戸籍は、役所の保存期間が過ぎて捨てられてしまっていることもあります。早めに取り寄せておくほど、たどれる可能性が高くなります。');
+  document.getElementById('rNotes').innerHTML=notes.map(n=>`<p class="note">${n}</p>`).join('');
+  drawTree(hi,known);
+  const txt=`さかのぼり診断の結果を見ました（${lo}〜${hi}代前）。家系図について聞きたいです。`;
+  document.getElementById('rLine').href='https://line.me/R/oaMessage/%40051jipos/?'+encodeURIComponent(txt);
+}
+function drawTree(hi,known){
+  const svg=document.getElementById('rTree');const rows=Math.min(hi,6)+1;let h='';
+  const W=340,top=22,gap=(150-34)/(rows-1);
+  for(let r=0;r<rows;r++){
+    const n=Math.min(2**r,32),y=150-top-r*gap;
+    for(let i=0;i<n;i++){
+      const x=W/2+(i-(n-1)/2)*Math.min(300/n,40);
+      const done=r<=known;
+      h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r===0?6:Math.max(2,5-r*.5)}" fill="${r===0?'#1C2340':done?'#AD8A3F':'#fff'}" stroke="#AD8A3F" stroke-width="1"/>`;
+    }
+  }
+  h+=`<text x="${W/2}" y="148" text-anchor="middle" font-size="9" fill="#5A5F72" font-family="Zen Kaku Gothic New">あなた</text>`;
+  svg.innerHTML=h;
+}
+</script>
+</body>
+</html>

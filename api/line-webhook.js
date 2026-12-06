@@ -3,6 +3,7 @@ const { halfActive, readCode, PLANS, SITE, ININJO, TIMEREX, rawBody, safeEq, mak
 const store = require('./_store');
 const { askSegment, FIRST } = require('./_steps');
 const { kamonMessages, KAMON_GUIDE, KAMON_GIFT } = require('./_kamon');
+const { GIFTS, giftsFor, shindan, machiuke, kakun } = require('./_tokuten');
 
 const quick = {
   items: [
@@ -10,6 +11,7 @@ const quick = {
     { type: 'action', action: { type: 'message', label: 'お申込み', text: '申込み' } },
     { type: 'action', action: { type: 'message', label: '料金を見る', text: '料金' } },
     { type: 'action', action: { type: 'message', label: '家紋を調べる', text: '家紋を調べる' } },
+    { type: 'action', action: { type: 'message', label: '登録特典', text: '登録特典' } },
     { type: 'action', action: { type: 'message', label: '委任状について', text: '委任状' } },
   ],
 };
@@ -60,7 +62,9 @@ async function setSegment(ev, userId, seg) {
   const first = !(cur && cur.seg);
   // 初めて選んだときだけ、ステップ配信をこの日から数えはじめる
   await store.saveUser(userId, first ? { seg, segAt: new Date().toISOString(), step: 0 } : { seg });
-  await reply(ev.replyToken, [{ type: 'text', text: FIRST[seg], quickReply: quick }]);
+  // 1通目のあとに、タイプ別の登録特典（診断＋待ち受け／家訓シート）を届ける
+  const gifts = GIFTS[seg];
+  await reply(ev.replyToken, [{ type: 'text', text: FIRST[seg] }, ...gifts.slice(0, -1), { ...gifts[gifts.length - 1], quickReply: quick }]);
 }
 
 /** つっちーさんが「集計」と送ったら、タイプ別の人数を返す */
@@ -105,7 +109,21 @@ async function handle(ev) {
   if (/^タイプを選びなおす$/.test(t)) return reply(ev.replyToken, [askSegment()]);
   const m = t.match(/申込番号[】:：\s]*(M-[A-Z0-9]{6})/);
   if (m) return linkApplication(ev, userId, m[1], t);
-  if (/^家紋(を)?(調べる|調べたい|しらべる|知りたい)?$|^登録特典$/.test(t)) return reply(ev.replyToken, [{ ...KAMON_GUIDE, quickReply: quick }]);
+  if (/^家紋(を)?(調べる|調べたい|しらべる|知りたい)?$/.test(t)) return reply(ev.replyToken, [{ ...KAMON_GUIDE, quickReply: quick }]);
+  // 登録特典の一覧（タイプがわかればその人向け、まだなら全部）
+  if (/^(登録)?特典$/.test(t)) {
+    const cur = store.enabled() ? await store.getUser(userId) : null;
+    const g = giftsFor(cur && cur.seg);
+    return reply(ev.replyToken, [KAMON_GIFT, ...g.slice(0, -1), { ...g[g.length - 1], quickReply: quick }]);
+  }
+  // 診断ページの「結果をLINEで伝える」から届いたメッセージ
+  if (/^さかのぼり診断の結果/.test(t)) {
+    await reply(ev.replyToken, [{ type: 'text', text: '診断結果を送っていただき、ありがとうございます。\n\n実際にどこまでたどれるかは、戸籍を取り寄せてみるとわかります。わかる範囲のご家族のことを伺いながら、どこまでたどれそうか・どんな形で残せるかをお伝えします。' }, { type: 'template', altText: 'オンラインでのご相談', template: { type: 'buttons', text: 'オンライン（Zoom）でお話を伺います。ご都合のよい日をお選びください。', actions: [{ type: 'uri', label: '相談日を選ぶ', uri: TIMEREX }] }, quickReply: quick }]);
+    return notifyAdmin(`【診断結果が届きました】\n${t}\nLINEのID：${userId}`);
+  }
+  if (/^(さかのぼり|かんたん)?診断(する|したい)?$|^何代/.test(t)) return reply(ev.replyToken, [{ ...shindan, quickReply: quick }]);
+  if (/^(家紋の)?(待ち?受け|壁紙)(画像)?(をつくる|を作る|つくりたい|作りたい|ほしい)?$/.test(t)) return reply(ev.replyToken, [{ ...machiuke, quickReply: quick }]);
+  if (/^家訓(づくり)?(シート)?$/.test(t)) return reply(ev.replyToken, [{ ...kakun, quickReply: quick }]);
   if (/申込|申し込/.test(t)) return reply(ev.replyToken, [applyMessage(userId)]);
   if (/相談|予約/.test(t)) {
     return reply(ev.replyToken, [{ type: 'text', text: `無料相談はこちらからご予約いただけます（Zoom・最大60分）。\n${TIMEREX}`, quickReply: quick }]);

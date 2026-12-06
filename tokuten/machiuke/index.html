@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>家紋の待ち受けをつくる｜結び 家系図</title>
+<meta name="description" content="結び 家系図 公式LINEご登録特典。わが家の家紋で、スマホの待ち受け画像をつくれます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--ink:#1C2340;--gold:#AD8A3F;--gold2:#8A6D2E;--sub:#5A5F72;--line:#E3DCCB;--mincho:'Shippori Mincho',serif;--goth:'Zen Kaku Gothic New',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--goth);-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 80px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mincho);font-size:13px;letter-spacing:.3em;color:var(--gold2)}
+.brand:before,.brand:after{content:"";width:28px;height:1px;background:var(--gold)}
+.tag{display:block;width:max-content;margin:20px auto 0;font-size:11px;letter-spacing:.2em;color:var(--gold2);border:1px solid var(--gold);padding:4px 12px}
+h1{font-family:var(--mincho);font-weight:700;font-size:25px;line-height:1.6;text-align:center;margin:14px 0 8px}
+.lead{font-family:var(--mincho);font-size:14px;line-height:1.95;text-align:center;color:var(--sub)}
+.step{margin-top:28px}
+.step h2{font-family:var(--mincho);font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;border-radius:50%}
+.row{display:flex;gap:8px}
+input{flex:1;font-size:17px;font-family:var(--mincho);padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:2px;color:var(--ink);min-width:0}
+input:focus{outline:none;border-color:var(--gold)}
+.sbtn{border:0;background:var(--ink);color:#fff;font-family:var(--mincho);font-size:15px;padding:0 18px;border-radius:2px;cursor:pointer}
+.hint{font-size:12.5px;color:var(--sub);line-height:1.8;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.km{background:#fff;border:1px solid var(--line);padding:6px 4px 8px;cursor:pointer;border-radius:2px;text-align:center;font-family:var(--mincho);font-size:12px;color:var(--ink)}
+.km img{width:100%;aspect-ratio:1;display:block;mix-blend-mode:multiply}
+.km.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:#FCFAF4}
+.more{display:block;margin:12px auto 0;background:none;border:0;color:var(--gold2);font-size:13px;text-decoration:underline;cursor:pointer;font-family:var(--goth)}
+#all{display:none;margin-top:12px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th{border:1px solid var(--line);padding:10px 4px;cursor:pointer;font-family:var(--mincho);font-size:13px;text-align:center;border-radius:2px;background:#fff;color:var(--ink)}
+.th i{display:block;height:34px;margin-bottom:6px;border-radius:2px}
+.th.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.prev{margin-top:30px;text-align:center}
+.prev img{width:62%;max-width:280px;border-radius:22px;box-shadow:0 14px 40px rgba(28,35,64,.22);display:block;margin:0 auto;-webkit-touch-callout:default}
+.save{margin-top:16px;font-family:var(--mincho);font-size:14px;line-height:1.9}
+.save b{color:var(--gold2)}
+.btn{display:block;width:100%;border:0;cursor:pointer;font-family:var(--mincho);font-weight:700;font-size:16px;letter-spacing:.1em;padding:16px;background:linear-gradient(135deg,#C2A15A,#9A7B3F);color:#fff;border-radius:2px;text-decoration:none;text-align:center;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.note{background:#fff;border-left:3px solid var(--gold);padding:12px 14px;font-size:13px;line-height:1.85;color:var(--sub);margin-top:26px}
+.cta{margin-top:30px;padding:24px 18px;background:#fff;border:1px solid var(--line);text-align:center}
+.cta p{font-family:var(--mincho);font-size:14.5px;line-height:1.95}
+.foot{text-align:center;font-size:11px;color:var(--sub);margin-top:30px}
+canvas{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">結び 家系図</div>
+  <span class="tag">公式LINE ご登録特典</span>
+  <h1>わが家の家紋を、<br>いつもそばに。</h1>
+  <p class="lead">家紋は、ご先祖さまが<br>家に込めた願いのしるし。<br>スマホの待ち受けにして、お守りに。</p>
+
+  <div class="step">
+    <h2><span>1</span>苗字を入れる</h2>
+    <div class="row"><input id="name" placeholder="例：佐藤" maxlength="5" autocomplete="family-name"><button class="sbtn" onclick="search()">さがす</button></div>
+    <p class="hint" id="hint">その苗字に多い家紋が出てきます。わが家の家紋がわかっている方は、下の「すべての家紋」から選んでください。</p>
+  </div>
+
+  <div class="step">
+    <h2><span>2</span>家紋を選ぶ</h2>
+    <div class="grid" id="cands"></div>
+    <button class="more" onclick="toggleAll()" id="moreBtn">すべての家紋（79種）から選ぶ</button>
+    <div class="grid" id="all"></div>
+  </div>
+
+  <div class="step">
+    <h2><span>3</span>色を選ぶ</h2>
+    <div class="themes" id="themes"></div>
+  </div>
+
+  <div class="prev">
+    <img id="out" alt="家紋の待ち受け画像">
+    <p class="save"><b>画像を長押し</b>して「写真に保存」<br>してください。</p>
+    <a class="btn" id="dl" download="kamon-wallpaper.png">画像をダウンロード</a>
+  </div>
+
+  <p class="note">ここで出てくるのは「その苗字に多い家紋」です。家紋は苗字ではなく家ごとに受け継がれるので、同じ苗字でも家によって紋が違います。わが家の家紋は、お墓・仏壇・紋付きの着物などで確かめられます。</p>
+
+  <div class="cta">
+    <p>本当のわが家の家紋と、<br>ご先祖さまのルーツを知りたい方へ。<br>戸籍からたどる家系図をおつくりします。</p>
+    <a class="btn" href="https://musubi-kakeizu.vercel.app/">結び 家系図を見てみる</a>
+  </div>
+  <p class="foot">結び 家系図｜つっちー</p>
+</div>
+<canvas id="cv" width="1179" height="2556"></canvas>
+
+<script>
+const BASE='/kamon-line/';
+const THEMES={
+  kinari:{label:'生成り×金',bg:['#FBF9F4','#EFE9DC'],mt:'28,35,64',mta:.16,crest:['#C9A65C','#8A6D2E'],ring:'#AD8A3F',text:'#1C2340',sub:'#8A6D2E',sun:'rgba(173,138,63,.10)'},
+  ai:{label:'生成り×藍',bg:['#FBF9F4','#ECEAE4'],mt:'28,35,64',mta:.14,crest:['#2A3560','#141A33'],ring:'#AD8A3F',text:'#1C2340',sub:'#8A6D2E',sun:'rgba(28,35,64,.06)'},
+  yoru:{label:'藍夜×金',bg:['#232C52','#0E1328'],mt:'173,138,63',mta:.16,crest:['#E8CD8E','#B08C45'],ring:'#C9A65C',text:'#EDE3C8',sub:'#C9A65C',sun:'rgba(232,205,142,.10)'}
+};
+let D={s:{},i:{}},cur={name:'',key:'',theme:'kinari'};
+const imgCache={};
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+
+function chip(key){const b=document.createElement('button');b.className='km';b.dataset.k=key;b.innerHTML=`<img src="${BASE+key}.png" alt="" loading="lazy"><div>${D.i[key]||''}</div>`;b.onclick=()=>pick(key);return b;}
+function mark(){document.querySelectorAll('.km').forEach(e=>e.classList.toggle('on',e.dataset.k===cur.key));}
+function pick(key){cur.key=key;mark();render();}
+function showCands(keys){const c=$('cands');c.innerHTML='';keys.forEach(k=>D.i[k]&&c.appendChild(chip(k)));}
+function toggleAll(){const a=$('all');const on=a.style.display!=='grid';a.style.display=on?'grid':'none';$('moreBtn').textContent=on?'閉じる':'すべての家紋（79種）から選ぶ';if(on&&!a.children.length){Object.keys(D.i).forEach(k=>a.appendChild(chip(k)));mark();}}
+function clean(s){return String(s||'').replace(/[\s　]/g,'').replace(/(さん|様|さま|家)$/,'').replace('齊藤','斎藤');}
+function search(){
+  const n=clean($('name').value);cur.name=n;
+  const keys=D.s[n];
+  if(keys){showCands(keys);$('hint').textContent=`${n}の家に多い家紋です。気になる紋を選んでください。`;pick(keys[0]);}
+  else{showCands(['katabami','fuji','mokko','kikyo','kashiwa','takanoha','tachibana','omodaka','kiri','myoga']);
+    $('hint').textContent=n?`${n}の家に多い家紋は、まだ調べがついていません。よく使われる「十大家紋」を出しています。わが家の紋がわかる方は「すべての家紋」から選んでください。`:'苗字を入れると、その苗字に多い家紋が出てきます。';
+    if(!cur.key||!document.querySelector('.km.on'))pick('katabami');else render();}
+}
+function loadImg(key){return imgCache[key]||(imgCache[key]=new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src=BASE+key+'.png';}));}
+
+// 紋の画像（生成り地に藍）から形だけを抜き出して、好きな色で塗る
+async function crestCanvas(key,size,cols){
+  const im=await loadImg(key);const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
+  x.drawImage(im,0,0,size,size);const d=x.getImageData(0,0,size,size),p=d.data;
+  for(let i=0;i<p.length;i+=4){const l=.299*p[i]+.587*p[i+1]+.114*p[i+2];let a=(240-l)/(240-40);a=a<0?0:a>1?1:a;p[i]=p[i+1]=p[i+2]=0;p[i+3]=a*255;}
+  x.putImageData(d,0,0);
+  x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,size,size);
+  return c;
+}
+function ridge(x,W,H,base,amp,seed,rgb,alpha){
+  // 水墨の山並み：稜線から下へうすくぼかす
+  let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280;};
+  const pts=[];for(let i=0;i<=12;i++)pts.push([W*i/12,base-amp*(.35+rnd()*.65)*Math.sin(Math.PI*(i/12)*(1+rnd()*.6)+rnd())]);
+  x.beginPath();x.moveTo(0,H);x.lineTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++){const[px,py]=pts[i-1],[cx,cy]=pts[i];x.quadraticCurveTo(px,py,(px+cx)/2,(py+cy)/2);}
+  x.lineTo(W,pts[12][1]);x.lineTo(W,H);x.closePath();
+  const top=Math.min(...pts.map(p=>p[1]));const g=x.createLinearGradient(0,top,0,base+260);
+  g.addColorStop(0,`rgba(${rgb},${alpha})`);g.addColorStop(.55,`rgba(${rgb},${alpha*.45})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fill();
+}
+let busy=0;
+async function render(){
+  if(!cur.key)return;const id=++busy;const T=THEMES[cur.theme];
+  const cv=$('cv'),x=cv.getContext('2d'),W=1179,H=2556;
+  try{await document.fonts.load('700 100px "Shippori Mincho"');}catch(e){}
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,T.bg[0]);bg.addColorStop(1,T.bg[1]);x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // 月（金のうすい円）
+  x.fillStyle=T.sun;x.beginPath();x.arc(W*.78,560,170,0,Math.PI*2);x.fill();
+  // 山並み3層
+  ridge(x,W,H,2080,260,7,T.mt,T.mta*.7);ridge(x,W,H,2260,200,19,T.mt,T.mta);ridge(x,W,H,2420,150,31,T.mt,T.mta*1.3);
+  // 紋
+  const cy=1300,R=430;
+  x.strokeStyle=T.ring;x.globalAlpha=.55;x.lineWidth=3;x.beginPath();x.arc(W/2,cy,R+40,0,Math.PI*2);x.stroke();
+  x.lineWidth=1.5;x.beginPath();x.arc(W/2,cy,R+58,0,Math.PI*2);x.stroke();x.globalAlpha=1;
+  const cc=await crestCanvas(cur.key,880,T.crest);if(id!==busy)return;
+  x.drawImage(cc,W/2-440,cy-440,880,880);
+  // 文字
+  x.textAlign='center';x.fillStyle=T.text;
+  if(cur.name){x.font='700 84px "Shippori Mincho",serif';spaced(x,cur.name+' 家',W/2,1920,18);}
+  x.fillStyle=T.sub;x.font='500 46px "Shippori Mincho",serif';spaced(x,D.i[cur.key]||'',W/2,cur.name?2010:1930,10);
+  x.globalAlpha=.75;x.font='500 30px "Shippori Mincho",serif';spaced(x,'結び 家系図',W/2,2460,14);x.globalAlpha=1;
+  const url=cv.toDataURL('image/png');$('out').src=url;$('dl').href=url;
+  $('dl').download=`kamon-${cur.name||'wallpaper'}-${cur.key}.png`;
+}
+function spaced(x,t,cx,y,sp){const chars=[...t];const w=chars.reduce((s,c)=>s+x.measureText(c).width,0)+sp*(chars.length-1);let px=cx-w/2;x.textAlign='left';for(const c of chars){x.fillText(c,px,y);px+=x.measureText(c).width+sp;}x.textAlign='center';}
+
+Object.entries(THEMES).forEach(([k,t])=>{const b=document.createElement('button');b.className='th'+(k===cur.theme?' on':'');b.innerHTML=`<i style="background:linear-gradient(135deg,${t.bg[0]},${t.bg[1]});border:1px solid ${t.ring}"><svg viewBox="0 0 40 34" width="100%" height="34"><circle cx="20" cy="17" r="9" fill="${t.crest[0]}"/></svg></i>${t.label}`;b.onclick=()=>{cur.theme=k;document.querySelectorAll('.th').forEach(e=>e.classList.toggle('on',e===b));render();};$('themes').appendChild(b);});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search();}});
+
+fetch('kamon.json').then(r=>r.json()).then(j=>{D=j;
+  const n=clean(q.get('n')||''),k=q.get('k');
+  if(n){$('name').value=n;}
+  search();
+  if(k&&D.i[k]){if(!document.querySelector(`#cands .km[data-k="${k}"]`))$('cands').prepend(chip(k));pick(k);}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>経営者のための 家訓づくりシート｜結び 家系図</title>
+<meta name="description" content="結び 家系図 公式LINEご登録特典（経営者の方向け）。ご先祖さまから受け継いだものと、ご自身の経営の判断軸から、わが家・わが社の家訓を3箇条にまとめるワークシートです。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEBE2;--paper:#FBF9F4;--ink:#1C2340;--gold:#AD8A3F;--gold2:#8A6D2E;--sub:#5A5F72;--line:#DDD4BF;--mincho:'Shippori Mincho',serif;--goth:'Zen Kaku Gothic New',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--goth);-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:5;background:rgba(28,35,64,.96);color:#EDE3C8;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;font-family:var(--mincho);font-size:13px}
+.bar button{border:0;background:linear-gradient(135deg,#C2A15A,#9A7B3F);color:#fff;font-family:var(--mincho);font-weight:700;font-size:13px;padding:9px 14px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.howto{max-width:794px;margin:18px auto 0;padding:0 14px;font-size:13px;line-height:1.85;color:var(--sub)}
+.page{width:100%;max-width:794px;margin:18px auto;background:var(--paper);box-shadow:0 8px 30px rgba(28,35,64,.10);padding:46px 44px 40px;position:relative;overflow:hidden}
+.page:before{content:"";position:absolute;inset:14px;border:1px solid rgba(173,138,63,.45);pointer-events:none}
+.page:after{content:"";position:absolute;inset:19px;border:.5px solid rgba(173,138,63,.25);pointer-events:none}
+.ink{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;opacity:.85}
+.inner{position:relative;z-index:1}
+.brand{font-family:var(--mincho);font-size:11px;letter-spacing:.35em;color:var(--gold2);text-align:center}
+.cover-t{font-family:var(--mincho);font-weight:800;font-size:40px;line-height:1.5;text-align:center;margin:40px 0 6px;letter-spacing:.12em}
+.cover-s{font-family:var(--mincho);text-align:center;font-size:15px;color:var(--gold2);letter-spacing:.3em}
+.seal{width:110px;height:110px;margin:34px auto;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--mincho);font-weight:700;color:var(--gold2);font-size:22px;letter-spacing:.1em;writing-mode:vertical-rl}
+.p{font-family:var(--mincho);font-size:14.5px;line-height:2.05;margin:10px 0}
+h2{font-family:var(--mincho);font-weight:700;font-size:21px;margin:6px 0 4px;display:flex;align-items:baseline;gap:12px}
+h2 small{font-size:12px;color:var(--gold2);letter-spacing:.25em;font-weight:600}
+.lead2{font-size:13px;color:var(--sub);line-height:1.85;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.flow div{border:1px solid var(--line);background:#fff;padding:14px 10px;text-align:center;font-family:var(--mincho);font-size:13px;line-height:1.7}
+.flow b{display:block;color:var(--gold2);font-size:11px;letter-spacing:.2em;margin-bottom:4px}
+.ex{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.ex h3{font-family:var(--mincho);font-size:14px;color:var(--gold2);margin-bottom:8px;letter-spacing:.1em}
+.ex li{list-style:none;font-family:var(--mincho);font-size:13.5px;line-height:1.9;margin-bottom:6px;padding-left:1em;text-indent:-1em}
+.ex li:before{content:"・"}
+.q{margin:14px 0 4px;font-family:var(--mincho);font-weight:700;font-size:14.5px;line-height:1.7}
+.q span{color:var(--gold2);margin-right:6px}
+.qh{font-size:12px;color:var(--sub);margin-bottom:4px;line-height:1.7}
+.w{min-height:62px;border:0;background-image:linear-gradient(transparent 30px,var(--line) 30px,var(--line) 31px,transparent 31px);background-size:100% 31px;line-height:31px;font-family:var(--mincho);font-size:15px;color:var(--ink);padding:0 2px;outline:none;white-space:pre-wrap;word-break:break-all}
+.w.l3{min-height:93px}.w.l4{min-height:124px}
+.w:empty:before{content:attr(data-ph);color:#B9B1A0}
+.w:focus{background-color:rgba(173,138,63,.05)}
+.kw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.kw .w{border:1px solid var(--line);background-image:none;background:#fff;text-align:center;min-height:52px;line-height:50px}
+.kakun{margin-top:12px;border:1px solid var(--gold);background:#fff;padding:22px 24px}
+.kakun .t{font-family:var(--mincho);text-align:center;font-weight:800;font-size:22px;letter-spacing:.5em;color:var(--ink);margin-bottom:10px}
+.kakun .it{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.kakun .no{font-family:var(--mincho);font-weight:800;color:var(--gold2);font-size:18px;line-height:31px;white-space:nowrap}
+.kakun .w{flex:1;font-size:17px;font-weight:700}
+.sign{display:flex;justify-content:flex-end;gap:14px;margin-top:16px;font-family:var(--mincho);font-size:14px;align-items:flex-end}
+.sign .w{width:200px;min-height:31px}
+.info{margin-top:22px;background:var(--ink);color:#EDE3C8;padding:18px 20px;font-family:var(--mincho);font-size:13.5px;line-height:1.95;position:relative;z-index:1}
+.info b{color:#E2C98C}
+.info a{color:#E2C98C}
+.pg{position:absolute;bottom:26px;right:34px;font-family:var(--mincho);font-size:10px;color:var(--gold2);letter-spacing:.2em;z-index:1}
+@media (max-width:600px){.page{padding:36px 24px 34px}.cover-t{font-size:30px}.flow,.kw{grid-template-columns:1fr}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}.bar,.howto{display:none}
+  .page{width:210mm;height:297mm;max-width:none;margin:0;box-shadow:none;page-break-after:always;padding:16mm 15mm 14mm}
+  .page:last-child{page-break-after:auto}
+  .w:empty:before{content:""}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar"><span>結び 家系図｜家訓づくりシート</span><button onclick="window.print()">印刷・PDFで保存</button></div>
+<p class="howto">このページにそのまま書き込めます（書いた内容はこの端末に残ります）。紙に書きたい方は「印刷・PDFで保存」からA4で印刷してください。</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2340" stop-opacity=".13"/><stop offset="1" stop-color="#1C2340" stop-opacity="0"/></linearGradient>
+<symbol id="mt" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="url(#mg)" d="M0 120 C60 90 110 100 160 70 C210 40 250 70 290 90 C330 110 380 50 440 40 C500 30 540 80 590 95 C640 108 700 80 800 75 L800 200 L0 200Z"/><path fill="url(#mg)" d="M0 165 C70 140 130 130 190 140 C250 150 290 120 350 118 C410 116 450 145 510 150 C570 155 640 130 700 135 C750 139 780 150 800 155 L800 200 L0 200Z"/></symbol>
+</defs></svg>
+
+<!-- 1枚目：表紙 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <p class="brand">結び 家系図　公式LINE ご登録特典</p>
+    <h1 class="cover-t">家訓づくりシート</h1>
+    <p class="cover-s">経営者のための</p>
+    <div class="seal">家訓</div>
+    <p class="p">迷ったとき、立ち返る言葉はありますか。</p>
+    <p class="p">理念やビジョンは、会社をつくってから決めたもの。けれど、あなたが大切にしている価値観の根っこには、生まれ育った家や、ご先祖さまから受け継いできたものがあります。</p>
+    <p class="p">このシートでは、<b>「受け継いだもの」</b>と<b>「自分が経営で選んできたこと」</b>を書き出し、わが家・わが社の家訓を3つの言葉にまとめます。</p>
+    <div class="flow">
+      <div><b>STEP 1</b>受け継いだものを<br>書き出す</div>
+      <div><b>STEP 2</b>経営で選んできたことを<br>ふりかえる</div>
+      <div><b>STEP 3</b>家訓を<br>3箇条にまとめる</div>
+    </div>
+    <div class="ex">
+      <h3>昔から伝わる家訓・商いの心得の例</h3>
+      <ul>
+        <li>売り手よし、買い手よし、世間よし（近江商人の「三方よし」として知られる考え方）</li>
+        <li>先義後利（義を先にし、利を後にする）</li>
+        <li>始末・才覚・算用（倹約し、工夫し、勘定を確かに）</li>
+      </ul>
+    </div>
+  </div>
+  <span class="pg">1 / 3</span>
+</section>
+
+<!-- 2枚目：STEP1・2 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <h2><small>STEP 1</small>受け継いだものを書き出す</h2>
+    <p class="lead2">わかる範囲で大丈夫です。思い出したことを、そのまま書いてください。</p>
+    <p class="q"><span>①</span>ご先祖さま・家の仕事や暮らし</p>
+    <p class="qh">家業、暮らした土地、どんな人たちだったか</p>
+    <div class="w" contenteditable data-k="s1a" data-ph="例：祖父の代まで農家。山あいの村で、田と養蚕をしていた"></div>
+    <p class="q"><span>②</span>親や祖父母によく言われたこと・口ぐせ</p>
+    <div class="w" contenteditable data-k="s1b" data-ph="例：「人さまに迷惑をかけるな」「借りたものは倍にして返せ」"></div>
+    <p class="q"><span>③</span>家に伝わるもの（家紋・言い伝え・大切にされてきた品）</p>
+    <div class="w" contenteditable data-k="s1c" data-ph="例：家紋は丸に違い鷹の羽。仏壇の過去帳"></div>
+
+    <h2 style="margin-top:22px"><small>STEP 2</small>経営で選んできたことをふりかえる</h2>
+    <p class="q"><span>④</span>大きな決断で、最後の決め手になったものは？</p>
+    <div class="w" contenteditable data-k="s2a" data-ph="例：もうけより、長く付き合える相手かどうかで選んだ"></div>
+    <p class="q"><span>⑤</span>どんなに条件がよくても、譲らなかったことは？</p>
+    <div class="w" contenteditable data-k="s2b" data-ph="例：社員との約束を後回しにしない"></div>
+    <p class="q"><span>⑥</span>①〜③と④⑤で、似ているところは？</p>
+    <p class="qh">ここに、あなたの判断の「軸」があらわれます</p>
+    <div class="w l3" contenteditable data-k="s2c" data-ph="例：祖父の「借りは倍で返す」と、取引先を大切にする自分の判断がつながっている"></div>
+  </div>
+  <span class="pg">2 / 3</span>
+</section>
+
+<!-- 3枚目：STEP3 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <h2><small>STEP 3</small>家訓を3箇条にまとめる</h2>
+    <p class="lead2">STEP 1・2で書いたことから、大切だと思う言葉を3つ選びます。それぞれを、次の世代にも伝わる短い一文にしてください。</p>
+    <p class="q"><span>⑦</span>大切にしたい言葉を3つ</p>
+    <div class="kw">
+      <div class="w" contenteditable data-k="k1" data-ph="例：恩"></div>
+      <div class="w" contenteditable data-k="k2" data-ph="例：誠実"></div>
+      <div class="w" contenteditable data-k="k3" data-ph="例：続ける"></div>
+    </div>
+    <div class="kakun">
+      <p class="t">家訓</p>
+      <div class="it"><span class="no">一、</span><div class="w" contenteditable data-k="h1" data-ph="例：受けた恩は、倍にして返すこと"></div></div>
+      <div class="it"><span class="no">一、</span><div class="w" contenteditable data-k="h2" data-ph="例：迷ったら、正直なほうを選ぶこと"></div></div>
+      <div class="it"><span class="no">一、</span><div class="w" contenteditable data-k="h3" data-ph="例：小さくても、続けること"></div></div>
+      <div class="sign"><span>年　月　日</span><div class="w" contenteditable data-k="sign" data-ph="お名前"></div></div>
+    </div>
+    <p class="q"><span>⑧</span>次の世代（子ども・後継者・社員）へ、ひとこと</p>
+    <div class="w l3" contenteditable data-k="next" data-ph="この家訓に込めた想いを、ひとことで"></div>
+    <div class="info">
+      <b>STEP 1が書けなかった方へ。</b><br>
+      ご先祖さまのお名前や暮らしは、戸籍をたどるとわかります。結び 家系図は、戸籍の取り寄せから家系図の完成まで代わりに行い、家紋の額装にもお仕立てします。<br>
+      <a href="https://musubi-kakeizu.vercel.app/">musubi-kakeizu.vercel.app</a>
+    </div>
+  </div>
+  <span class="pg">3 / 3</span>
+</section>
+
+<script>
+// 書いた内容は、この端末にだけ残す
+const KEY='musubi-kakun-v1';let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+document.querySelectorAll('.w[data-k]').forEach(el=>{
+  if(saved[el.dataset.k])el.innerText=saved[el.dataset.k];
+  el.addEventListener('input',()=>{saved[el.dataset.k]=el.innerText.trim();if(!saved[el.dataset.k])el.innerHTML='';try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'));});
+});
+</script>
+</body>
+</html>
