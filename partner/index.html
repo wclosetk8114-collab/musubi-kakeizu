@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紹介パートナー募集｜紹介料30%｜結び 家系図</title>
+<meta name="description" content="結び 家系図の紹介パートナー募集。家系図づくりが合いそうな方にリンクを送るだけ。ご成約で成約金額（税別）の30%をお渡しします。応募するとその場で専用の紹介リンクが届きます。">
+<link rel="canonical" href="https://musubi-kakeizu.vercel.app/partner/">
+<meta property="og:title" content="紹介パートナー募集｜紹介料30%｜結び 家系図">
+<meta property="og:description" content="家系図づくりが合いそうな方にリンクを送るだけ。ご成約で30%をお渡しします。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musubi-kakeizu.vercel.app/partner/">
+<meta property="og:image" content="https://musubi-kakeizu.vercel.app/partner/tree.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141a17;--ink2:#1d2420;--washi:#f6f1e7;--line:#d9cfbc;--gold:#ad8a3f;--gold-lt:#d8bd78;--gold-dk:#8a6d2e;--muted:#4a4f55;--line-green:#06c755}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink2);background:var(--washi);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img{max-width:100%;display:block}
+.serif{font-family:"Shippori Mincho",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hd{position:sticky;top:0;z-index:10;background:rgba(20,26,23,.94);backdrop-filter:blur(6px)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{color:#fff;font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.12em;text-decoration:none}
+.hd a.go{background:var(--gold);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#c09a4a,#9a7a35);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 34px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(138,109,46,.35);font-family:inherit}
+.btn:hover{filter:brightness(1.05)}
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold-dk))}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero img{width:100%;height:auto;max-width:380px;margin:0 auto;border-radius:6px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.eyebrow{display:inline-block;color:var(--gold-lt);font-size:13px;letter-spacing:.3em;border:1px solid rgba(216,189,120,.5);padding:3px 14px;margin-bottom:16px}
+.hero h1{font-family:"Shippori Mincho",serif;font-size:clamp(25px,4.6vw,42px);line-height:1.35;letter-spacing:.04em;margin-bottom:16px}
+.hero h1 .nw{white-space:nowrap}
+.hero h1 .g{color:var(--gold-lt)}
+.hero p.lead{font-size:16px;opacity:.9;margin-bottom:26px}
+.hero .pct{display:flex;align-items:baseline;gap:10px;margin-bottom:26px}
+.hero .pct small{font-size:15px;font-weight:700;color:var(--gold-lt)}
+.hero .pct b{font-size:72px;line-height:1;font-weight:900;color:var(--gold-lt)}
+.hero .pct b span{font-size:34px}
+.hero .sub{display:block;margin-top:12px;font-size:13px;opacity:.75}
+section.sec{padding:64px 0}
+.h2{font-family:"Shippori Mincho",serif;font-size:clamp(23px,4vw,32px);text-align:center;line-height:1.5;margin-bottom:10px}
+.h2::before,.h2::after{content:"―";color:var(--gold);margin:0 12px;font-weight:400}
+.h2s{text-align:center;color:var(--muted);font-size:15px;margin-bottom:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px}
+.fee{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:28px 32px;border:2px solid var(--gold)}
+.fee .big{text-align:center;color:var(--gold-dk)}
+.fee .big small{display:block;font-weight:700;color:var(--ink2);letter-spacing:.1em}
+.fee .big b{font-size:80px;line-height:1;font-weight:900}
+.fee .big b span{font-size:36px}
+.fee table{width:100%;border-collapse:collapse;font-size:16px}
+.fee td{padding:9px 0;border-bottom:1px dashed var(--line)}
+.fee td:last-child{text-align:right;font-weight:700;font-size:19px;color:var(--gold-dk)}
+.fee .nt{font-size:12.5px;color:#666;margin-top:10px}
+.merit{background:var(--ink);color:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(4,1fr);padding:26px 18px}
+.merit div{text-align:center;padding:4px 14px;border-left:1px solid rgba(216,189,120,.3)}
+.merit div:first-child{border-left:0}
+.merit b{display:block;font-family:"Shippori Mincho",serif;font-size:18px;color:var(--gold-lt);line-height:1.45;margin-bottom:6px}
+.merit span{font-size:13.5px;line-height:1.7;opacity:.9}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{padding:24px 14px;text-align:center}
+.st i{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.st b{display:block;font-size:17px;margin-bottom:6px}
+.st span{font-size:14px;color:var(--muted);line-height:1.7}
+.plans{display:grid;gap:14px}
+.pl{display:grid;grid-template-columns:1fr 150px;gap:6px 22px;align-items:center;padding:22px 26px;position:relative}
+.pl.rec{border:2px solid var(--gold)}
+.pl.rec::before{content:"おすすめ";position:absolute;top:-11px;left:22px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:1px 12px;border-radius:999px}
+.pl .nm{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:700}
+.pl .pr{font-size:20px;font-weight:700;margin-left:8px}
+.pl .pr small{font-size:12px;font-weight:400;color:#666}
+.pl .ct{grid-column:1;font-size:14px;color:var(--muted);line-height:1.75}
+.pl .half{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:10px;background:#fbf3e0;border:1px solid var(--gold-lt);border-radius:6px;padding:5px 12px;font-size:14px;margin-top:4px}
+.pl .half em{font-style:normal;background:var(--gold-dk);color:#fff;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px}
+.pl .half b{font-size:18px;color:var(--gold-dk)}
+.pl .fe{grid-column:2;grid-row:1/4;text-align:center;background:var(--washi);border-radius:8px;padding:12px 6px}
+.pl .fe small{display:block;font-size:12px;color:var(--gold-dk);font-weight:700}
+.pl .fe s{display:block;font-size:12px;color:#888}
+.pl .fe b{font-size:22px;color:var(--gold-dk)}
+.pl .fe .hf{display:block;font-size:11.5px;color:var(--gold-dk);font-weight:700}
+.pnote{font-size:13px;color:#555;margin-top:16px;line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{padding:24px 28px}
+.box h3{font-size:18px;color:var(--gold-dk);margin-bottom:10px}
+.box li{list-style:none;padding-left:20px;position:relative;font-size:15.5px;line-height:1.95}
+.box li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:16px 20px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:0;color:var(--gold)}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin-top:10px;font-size:15px;color:var(--muted)}
+.form-sec{background:var(--ink);color:#fff}
+.form-sec .h2s{color:rgba(255,255,255,.75)}
+form.card{max-width:640px;margin:0 auto;padding:30px 30px 34px;color:var(--ink2)}
+.fl{margin-bottom:18px}
+.fl label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.fl label em{font-style:normal;font-size:11.5px;background:var(--gold);color:#fff;padding:1px 8px;border-radius:4px;margin-left:8px;vertical-align:2px}
+.fl label em.op{background:#aaa}
+.fl input[type=text],.fl input[type=email],.fl input[type=tel],.fl textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.fl textarea{min-height:90px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14.5px;margin:0}
+.radios input{margin-right:6px;accent-color:var(--gold)}
+.agree{font-size:14px;display:flex;gap:8px;align-items:flex-start;margin:6px 0 20px}
+.agree input{margin-top:6px;accent-color:var(--gold);width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px}
+#err{color:#b3261e;font-size:14px;margin-top:10px;min-height:1em;text-align:center}
+.done{max-width:640px;margin:0 auto;padding:30px;color:var(--ink2)}
+.done h3{font-family:"Shippori Mincho",serif;font-size:24px;text-align:center;margin-bottom:6px}
+.done .lead{text-align:center;color:var(--muted);margin-bottom:22px}
+.lk{background:var(--washi);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.lk b{display:block;font-size:14px;color:var(--gold-dk);margin-bottom:6px}
+.lk .row{display:flex;gap:8px}
+.lk input{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.lk button,.lk a{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:6px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.lk button{background:var(--ink);color:#fff}
+.lk a{background:var(--line-green);color:#fff}
+.tip{font-size:14px;line-height:1.8;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:18px 0}
+.lineb{display:flex;justify-content:center;margin-top:8px}
+.lineb a{background:var(--line-green);box-shadow:none}
+.ft{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;font-size:13px;padding:30px 20px;border-top:1px solid rgba(216,189,120,.25)}
+.ft a{color:var(--gold-lt)}
+[hidden]{display:none!important}
+#done,#apply{scroll-margin-top:64px}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;gap:26px;padding-top:34px;padding-bottom:46px;text-align:center}
+  .hero img{max-width:240px}
+  .btn{font-size:15.5px;padding:15px 22px}
+  .hero .pct{justify-content:center}
+  .fee{grid-template-columns:1fr;padding:22px 18px;gap:12px}
+  .fee .big b{font-size:64px}
+  .merit{grid-template-columns:1fr 1fr;gap:18px 0;padding:22px 8px}
+  .merit div:nth-child(3){border-left:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .pl{grid-template-columns:1fr;padding:22px 18px}
+  .pl .fe{grid-column:1;grid-row:auto;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .two{grid-template-columns:1fr}
+  form.card,.done{padding:24px 18px 28px}
+  section.sec{padding:50px 0}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap"><a class="logo" href="/">結び 家系図</a><a class="go" href="#apply">応募する</a></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <img src="tree.jpg" alt="結び 家系図でおつくりする家系図のイメージ" width="805" height="895">
+    <div>
+      <span class="eyebrow">紹介パートナー募集</span>
+      <h1><span class="nw">「この人に合いそう」を、</span><br><span class="g">家系図</span>でつなぐ。</h1>
+      <p class="lead">戸籍をたどって、本格的な家系図をおつくりするサービスです。<br>合いそうな方に、専用リンクを送るだけ。<br>ご説明・ご相談はすべてつっちーが担当します。</p>
+      <div class="pct"><small>紹介料</small><b>30<span>%</span></b></div>
+      <a class="btn" href="#apply">無料で応募して専用リンクを受け取る</a>
+      <span class="sub">応募するとその場で、あなた専用の紹介リンクが表示されます</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">紹介料は30%</h2>
+    <p class="h2s">ご成約1件ごとに、成約金額の30%をお渡しします</p>
+    <div class="card fee">
+      <div class="big"><small>紹介料</small><b>30<span>%</span></b></div>
+      <div>
+        <table>
+          <tr><td>15万円のプランなら</td><td>45,000円</td></tr>
+          <tr><td>39.8万円のプランなら</td><td>119,400円</td></tr>
+          <tr><td>50万円のプランなら</td><td>150,000円</td></tr>
+        </table>
+        <p class="nt">※ 成約金額（税別）の30%です。お客さまのお支払い完了後にお渡しします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">家系図をつくると</h2>
+    <p class="h2s">ご紹介する方に、こんな価値を届けられます</p>
+    <div class="merit">
+      <div><b>自分のルーツが<br>わかる</b><span>何代も前のご先祖さまの<br>名前と暮らしに出会えます</span></div>
+      <div><b>自分に自信が<br>持てる</b><span>受け継いだ気質や力が<br>見えて、生き方の軸に</span></div>
+      <div><b>家族の会話が<br>生まれる</b><span>親や親戚と昔話をする<br>きっかけになります</span></div>
+      <div><b>子や孫へ<br>残せる</b><span>事業承継や周年の記念に。<br>一生もの・家の宝に</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">はじめ方はかんたん</h2>
+    <p class="h2s">営業トークは必要ありません</p>
+    <div class="steps">
+      <div class="card st"><i>1</i><b>このページで応募</b><span>お名前とメールを<br>入れるだけ</span></div>
+      <div class="card st"><i>2</i><b>専用リンクが届く</b><span>その場で、あなた専用の<br>紹介リンクを表示</span></div>
+      <div class="card st"><i>3</i><b>リンクを送る</b><span>LINEやSNSで送るだけ<br>説明はおまかせ</span></div>
+      <div class="card st"><i>4</i><b>紹介料を受け取る</b><span>ご成約ごとに<br>30%をお振り込み</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">家系図のプラン</h2>
+    <p class="h2s">右の金額が、ご成約1件ごとの紹介料です</p>
+    <div class="plans">
+      <div class="card pl"><div><span class="nm">エントリー</span><span class="pr">150,000円<small>（税別）</small></span></div><div class="fe"><small>紹介料</small><b>45,000円</b></div><div class="ct">直系4代前まで／データ納品／解説書／読み解きセッション（Zoom45分）／動画（約30秒）／納期1〜2ヶ月</div></div>
+      <div class="card pl rec"><div><span class="nm">スタンダード</span><span class="pr">398,000円<small>（税別）</small></span></div><div class="fe"><small>紹介料</small><s>通常 119,400円</s><b>59,700円</b><span class="hf">半額期間中</span></div><div class="ct">5〜7代前まで／A3証書ファイル／解説書／ポイント解説（Zoom約90分）／動画（約1分半）／納期2〜3ヶ月</div><div class="half"><em>12/31まで 半額</em><b>199,000円</b>（税別）</div></div>
+      <div class="card pl"><div><span class="nm">継承</span><span class="pr">500,000円<small>（税別）</small></span></div><div class="fe"><small>紹介料</small><s>通常 150,000円</s><b>75,000円</b><span class="hf">半額期間中</span></div><div class="ct">スタンダードの内容＋家紋の額装（家紋が不明な場合は本籍地の古地図）＋ヒストリー動画（約3分）／納期3〜4ヶ月</div><div class="half"><em>12/31まで 半額</em><b>250,000円</b>（税別）</div></div>
+      <div class="card pl"><div><span class="nm">家系図アート</span><span class="pr">500,000円<small>（税別）</small></span></div><div class="fe"><small>紹介料</small><b>150,000円</b></div><div class="ct">5〜7代前まで／書道家×アーティストが畳一枚分の和紙に筆で直筆・額装／解説書／ポイント解説（Zoom約90分）／納期3〜4ヶ月</div></div>
+    </div>
+    <p class="pnote">※ 金額はすべて税別です。スタンダード・継承は12月31日までのお申込みで半額、紹介料も半額の金額の30%になります。<br>※ 戸籍の取り寄せにかかる役所の手数料・郵送費は実費となります。<br>※ どのプランが合うかは、お客さまとのご相談でつっちーがご案内します。紹介する方はプランを選ばなくて大丈夫です。</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap two">
+    <div class="card box"><h3>こんな方におすすめ</h3><ul>
+      <li>経営者さんとのつながりが多い</li>
+      <li>保険・FP・士業などのお仕事をしている</li>
+      <li>神社仏閣が好きな方と縁がある</li>
+      <li>副業で、意味のある紹介をしたい</li>
+    </ul></div>
+    <div class="card box"><h3>パートナーの特典</h3><ul>
+      <li>あなた自身の家系図を、モニター価格で</li>
+      <li>専用リンクで、ご紹介が自動で記録される</li>
+      <li>営業トークは不要。商談はおまかせ</li>
+      <li>登録・年会費は無料</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec faq" style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <h2 class="h2">よくあるご質問</h2>
+    <p class="h2s">&nbsp;</p>
+    <details><summary>費用はかかりますか？</summary><p>登録・年会費は無料です。費用は一切かかりません。</p></details>
+    <details><summary>家系図のことをくわしく説明できなくても大丈夫？</summary><p>大丈夫です。専用リンクを送っていただくだけで、ご説明・ご相談・お申込みの手続きはすべてつっちーが担当します。</p></details>
+    <details><summary>紹介したかどうかは、どうやってわかりますか？</summary><p>専用リンクからお申込みがあると、自動で「〇〇さんのご紹介」として記録されます。リンクを使わずに紹介された場合も、お客さまがお申込みフォームの「ご紹介者」欄にお名前を書いてくだされば大丈夫です。</p></details>
+    <details><summary>紹介料はいつ受け取れますか？</summary><p>お客さまのお支払いが完了したあとに、ご指定の口座へお振り込みします。振込先は、ご成約のときにLINEかメールでうかがいます。</p></details>
+    <details><summary>経営者向けとスピ向け、どちらのリンクを送ればいいですか？</summary><p>経営者の方には「経営者向け」、ご家族やご先祖さまに関心のある方には「ご先祖さま向け」のリンクがおすすめです。迷ったらどちらでも大丈夫です。</p></details>
+  </div>
+</section>
+
+<section class="sec form-sec" id="apply">
+  <div class="wrap">
+    <h2 class="h2">紹介パートナーに応募する</h2>
+    <p class="h2s">送信すると、その場であなた専用の紹介リンクが表示されます</p>
+
+    <form class="card" id="f" novalidate>
+      <div class="fl"><label for="name">お名前（フルネーム）<em>必須</em></label><input type="text" id="name" name="name" autocomplete="name" placeholder="例）結び 花子" required maxlength="30"></div>
+      <div class="fl"><label for="email">メールアドレス<em>必須</em></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
+      <div class="fl"><label for="tel">電話番号<em class="op">任意</em></label><input type="tel" id="tel" name="tel" autocomplete="tel" maxlength="30"></div>
+      <div class="fl"><label>紹介できそうな方<em class="op">任意</em></label>
+        <div class="radios">
+          <label><input type="radio" name="target" value="経営者の方">経営者の方</label>
+          <label><input type="radio" name="target" value="ご家族・ご先祖さまに関心のある方">ご家族・ご先祖さまに関心のある方</label>
+          <label><input type="radio" name="target" value="両方">両方</label>
+        </div>
+      </div>
+      <div class="fl"><label for="note">ひとこと<em class="op">任意</em></label><textarea id="note" name="note" maxlength="500" placeholder="どんな方とつながりがあるか、気になることなど"></textarea></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" id="agree" name="agree">紹介料は、ご成約金額（税別）の30%を、お客さまのお支払い完了後にお渡しすることに同意します。</label>
+      <div style="text-align:center"><button class="btn" type="submit" id="send">応募して専用リンクを受け取る</button></div>
+      <p id="err" role="alert"></p>
+    </form>
+
+    <div class="card done" id="done" hidden>
+      <h3>ご応募ありがとうございます！</h3>
+      <p class="lead"><span id="dn"></span>さん専用の紹介リンクです。</p>
+      <div class="lk"><b>▼ 経営者の方に送るとき</b><div class="row"><input id="l1" readonly><button type="button" data-c="l1">コピー</button><a id="s1" target="_blank" rel="noopener">LINEで送る</a></div></div>
+      <div class="lk"><b>▼ ご家族・ご先祖さまに関心のある方に送るとき</b><div class="row"><input id="l2" readonly><button type="button" data-c="l2">コピー</button><a id="s2" target="_blank" rel="noopener">LINEで送る</a></div></div>
+      <div class="tip"><b>送るときのひとこと例</b><br>「戸籍をたどって、本格的な家系図をつくってくれるサービスがあるよ。ご先祖さまのことを知れて、すごくいいよ」<br><br>このリンクから申し込まれると、自動で「<span id="dn2"></span>さんのご紹介」として記録されます。<b>このページを閉じる前に、リンクを保存しておいてください。</b></div>
+      <p style="font-size:14px;text-align:center;color:var(--muted)">ご成約のお知らせや、わからないことのご相談は公式LINEで。</p>
+      <div class="lineb"><a class="btn" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">公式LINEを友だち追加</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">結び 家系図　代表 つっちー（土屋千穂）<br><a href="/">結び 家系図 トップ</a>　／　<a href="/tokushoho/">特定商取引法に基づく表記</a></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('f'),err=document.getElementById('err'),btn=document.getElementById('send');
+  var msg='戸籍をたどって、本格的な家系図をつくってくれるサービスがあるよ。ご先祖さまのことを知れて、すごくいいよ\n';
+  function share(u){return 'https://line.me/R/share?text='+encodeURIComponent(msg+u);}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();err.textContent='';
+    var d=Object.fromEntries(new FormData(f).entries());d.agree=document.getElementById('agree').checked;
+    if(!d.name.trim()){err.textContent='お名前を入れてください';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='メールアドレスを確認してください';return;}
+    if(!d.agree){err.textContent='紹介料の条件への同意にチェックを入れてください';return;}
+    btn.disabled=true;btn.textContent='送信中…';
+    try{
+      var r=await fetch('/api/partner-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      var j=await r.json();
+      if(!r.ok||!j.links)throw new Error(j.error||'送信できませんでした');
+      document.getElementById('dn').textContent=j.name;document.getElementById('dn2').textContent=j.name;
+      document.getElementById('l1').value=j.links.keiei;document.getElementById('l2').value=j.links.enishi;
+      document.getElementById('s1').href=share(j.links.keiei);document.getElementById('s2').href=share(j.links.enishi);
+      f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(x){err.textContent=x.message||'送信できませんでした。時間をおいてもう一度お試しください。';btn.disabled=false;btn.textContent='応募して専用リンクを受け取る';}
+  });
+  document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){
+    var i=document.getElementById(b.dataset.c);i.select();
+    (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy');}).finally(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1600);});
+  });});
+})();
+</script>
+</body>
+</html>
