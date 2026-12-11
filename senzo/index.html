@@ -134,6 +134,34 @@ section{padding-block:88px;position:relative}
 .smn-note{font-size:12.5px;line-height:1.8;color:var(--on-dark-2);margin-top:16px}
 .smn-note a{color:inherit}
 
+.dark .flow b{color:var(--on-dark)}
+.dark .flow span{color:var(--on-dark-2)}
+.dark .flow li::before{background:rgba(255,255,255,.04)}
+/* プラン */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:left}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 20px 22px;display:flex;flex-direction:column;position:relative;min-width:0}
+.plan.rec{border:2px solid var(--gold);box-shadow:0 12px 30px rgba(140,107,42,.16)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--forest);color:var(--gold-lt);font-size:12px;font-weight:700;letter-spacing:.1em;padding:3px 14px;border-radius:999px;white-space:nowrap}
+.plan .pn{font-family:var(--mincho);font-size:26px;font-weight:700;color:var(--forest);letter-spacing:.14em;text-align:center;line-height:1.4}
+.plan .pr{display:block;text-align:center;font-size:12px;color:var(--gold-dk);letter-spacing:.2em}
+.plan .who{margin:14px 0 16px;padding:10px 12px;background:var(--washi);border-radius:8px;font-size:14px;line-height:1.7;text-align:center;font-family:var(--mincho);color:var(--forest)}
+.plan dl{margin:0;display:grid;gap:10px;font-size:14px;line-height:1.6}
+.plan dt{font-size:12px;color:var(--ink-2);letter-spacing:.1em}
+.plan dd{margin:0;font-weight:700;color:var(--ink)}
+.plan dd small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-2)}
+.ptable{width:100%;max-width:640px;margin:36px auto 0;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+.ptable th,.ptable td{border-bottom:1px solid var(--line);padding:11px 6px;text-align:center;line-height:1.5}
+.ptable thead th{background:var(--forest);color:var(--gold-lt);font-family:var(--mincho);font-size:15px;letter-spacing:.1em}
+.ptable tbody th{text-align:left;padding-left:14px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.ptable td.y{color:var(--gold-dk);font-size:17px}
+.ptable td.n{color:#B9B2A2}
+.art{max-width:640px;margin:28px auto 0;background:linear-gradient(135deg,var(--forest),var(--moss));color:var(--on-dark);border:1px solid var(--gold);border-radius:16px;padding:26px 24px;text-align:left}
+.art .pn{font-family:var(--mincho);font-size:22px;color:var(--gold-lt);letter-spacing:.12em}
+.art .pr{font-size:12px;letter-spacing:.2em;color:var(--on-dark-2)}
+.art p{font-size:14.5px;line-height:1.9;margin-top:10px;color:var(--on-dark)}
+.art ul{margin:12px 0 0;padding-left:1.2em;font-size:14px;line-height:1.9;color:var(--on-dark-2)}
+.pnote{font-size:13px;color:var(--ink-2);margin-top:22px;line-height:1.9}
+
 /* 流れ */
 .flow{list-style:none;padding:0;margin:40px auto 0;max-width:600px;counter-reset:s;text-align:left}
 .flow li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:26px;position:relative}
@@ -188,7 +216,9 @@ footer b{display:block;font-family:var(--mincho);font-size:16px;letter-spacing:.
 @media (max-width:640px){
   body{font-size:16px}
   section{padding-block:64px}
-  .cards,.ab,.mbox,.gg{grid-template-columns:1fr}
+  .cards,.ab,.mbox,.gg,.plans{grid-template-columns:1fr}
+  .plans{gap:24px}
+  .ptable{font-size:12.5px}.ptable thead th{font-size:13px}.ptable tbody th{padding-left:8px}
   .gc{display:grid;grid-template-columns:52px 1fr;align-items:center;text-align:left;gap:4px 12px;padding:14px}
   .gc svg{grid-row:span 2;margin:0}.gc b{margin:0}
   .mbox img{width:150px;margin:0 auto}
@@ -302,7 +332,70 @@ footer b{display:block;font-family:var(--mincho);font-size:16px;letter-spacing:.
   </div>
 </section>
 
-<section>
+<section id="plan">
+  <div class="wrap center">
+    <span class="eyebrow">家系図のプラン</span>
+    <h2 class="h2">3つのプランから、<br>選べます</h2>
+    <p class="lead">ちがいは「どこまでさかのぼるか」と「どう仕上げるか」の2つだけ。<br>どれも、戸籍の取り寄せからおまかせいただけます。</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="pn">はじまり</span><span class="pr">HAJIMARI</span>
+        <p class="who">まずは気軽に、<br>ルーツを知りたい方に</p>
+        <dl>
+          <dt>さかのぼる</dt><dd>4代前まで<small>ひいひいおじいさま・おばあさまの世代</small></dd>
+          <dt>お届けのかたち</dt><dd>PDFの家系図<small>スマホやパソコンで見られます</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>—</dd>
+          <dt>お届けまで</dt><dd>1〜2ヶ月</dd>
+        </dl>
+      </div>
+      <div class="plan rec">
+        <span class="badge">おすすめ</span>
+        <span class="pn">ひもとき</span><span class="pr">HIMOTOKI</span>
+        <p class="who">仏壇や床の間に<br>飾りたい方に</p>
+        <dl>
+          <dt>さかのぼる</dt><dd>4代前まで<small>ひいひいおじいさま・おばあさまの世代</small></dd>
+          <dt>お届けのかたち</dt><dd>和紙の家系図（A3）＋PDF<small>そのまま飾れる、品のある仕上がり</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>解説書つき<small>家系図の見どころや時代背景を読みものに</small></dd>
+          <dt>お届けまで</dt><dd>1〜2ヶ月</dd>
+        </dl>
+      </div>
+      <div class="plan">
+        <span class="pn">つむぎ</span><span class="pr">TSUMUGI</span>
+        <p class="who">もっと深く、<br>ご先祖さまに会いたい方に</p>
+        <dl>
+          <dt>さかのぼる</dt><dd>5〜7代前まで<small>江戸の終わりごろ、150〜200年前の世代</small></dd>
+          <dt>お届けのかたち</dt><dd>和紙の家系図（A3）＋PDF</dd>
+          <dt>ご先祖さまのお話</dt><dd>解説書＋Zoomで解説30分＋短い動画<small>つっちーが直接、ご先祖さまの物語をお話しします</small></dd>
+          <dt>お届けまで</dt><dd>2〜3ヶ月</dd>
+        </dl>
+      </div>
+    </div>
+
+    <table class="ptable">
+      <thead><tr><th></th><th>はじまり</th><th>ひもとき</th><th>つむぎ</th></tr></thead>
+      <tbody>
+        <tr><th>戸籍の取り寄せ</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>さかのぼる代</th><td>4代前</td><td>4代前</td><td><b>5〜7代前</b></td></tr>
+        <tr><th>PDFの家系図</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>和紙の家系図</th><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>解説書</th><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><th>Zoomで解説</th><td class="n">—</td><td class="n">—</td><td class="y">●</td></tr>
+        <tr><th>ご先祖さま動画</th><td class="n">—</td><td class="n">—</td><td class="y">●</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art">
+      <span class="pn">家系図アート</span><span class="pr">　特別なひと品</span>
+      <p>畳一枚分の和紙に、作家が筆で一文字ずつ書き上げる、一点ものの家系図。額に入れて、そのまま飾れる形でお届けします。</p>
+      <ul><li>5〜7代前までさかのぼる</li><li>解説書＋Zoomで解説（約90分）</li><li>お届けまで3〜4ヶ月</li></ul>
+    </div>
+
+    <p class="pnote">料金は、公式LINEでご案内しています。<br>どれにするか迷ったら、LINEで「プランを相談したい」と送ってください。</p>
+    <div style="margin-top:20px"><a class="btn btn-green" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">プランと料金をLINEで見る</a></div>
+  </div>
+</section>
+
+<section class="dark">
   <div class="wrap center">
     <span class="eyebrow">ご相談からお届けまで</span>
     <h2 class="h2">ご先祖さまに会いにいく、<br>5つのステップ</h2>
