@@ -167,6 +167,22 @@ body.is-ended .smn-only{display:none!important}
   .fixed{display:block}
   footer{padding-bottom:100px}
 }
+/* kakeizu */
+.kz{background:rgba(255,251,242,.7)}
+.kz .ab{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:32px;text-align:left}
+.kz .ab img{border-radius:12px;box-shadow:0 12px 36px rgba(110,90,40,.2)}
+.kz .pt{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.kz .pt li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.kz .pt i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--green);color:#FFF8E8;display:grid;place-items:center;font-family:var(--mincho);font-size:15px}
+.kz .pt b{font-family:var(--mincho);font-size:18px;color:var(--green);display:block;line-height:1.5;margin-top:4px}
+.kz .pt span{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.kz .you{max-width:600px;margin:34px auto 0;background:var(--paper);border:1px solid var(--gold-lt);border-radius:14px;padding:22px}
+.kz .you h3{font-size:18px;margin-bottom:12px}
+.kz .st{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.kz .st span{background:#FFF8E6;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.kz .st u{text-decoration:none;color:var(--gold)}
+.kz .you p{font-size:14px;color:var(--ink-2);margin-top:12px}
+@media (max-width:640px){.kz .ab{grid-template-columns:1fr}}
 </style>
 <script>/* 紹介リンク（?by=名前 / ?ref=P-コード）を覚える */(function(){try{var q=new URLSearchParams(location.search);var c=q.get("ref")||"";if(/^P-[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem("musubi.ref",c.toUpperCase());var by=(q.get("by")||"").trim().slice(0,40);if(by)localStorage.setItem("musubi.by",by);}catch(e){}})();</script>
 </head>
@@ -263,6 +279,28 @@ body.is-ended .smn-only{display:none!important}
       <li><span class="m">10分</span><div><b>家系図ができるまで</b><p>和紙の家系図・解説書の見本と、作るときの流れ</p></div></li>
       <li><span class="m">5分</span><div><b>質問タイム</b><p>ご先祖さまや家系図のことを、なんでもどうぞ</p></div></li>
     </ol>
+  </div>
+</section>
+
+<!-- 家系図とは -->
+<section class="kz">
+  <div class="wrap center">
+    <span class="tag">結び 家系図とは</span>
+    <h2 class="h2">戸籍をたどって、<br><em>150年前のご先祖さままで</em><br>一枚の家系図に。</h2>
+    <div class="ab">
+      <img src="/enishi/kakeizu.jpg" width="900" height="1060" alt="結び 家系図の見本">
+      <ul class="pt">
+        <li><i>壱</i><div><b>戸籍の取り寄せは、おまかせ</b><span>全国の役所から、こちらで戸籍を集めます。</span></div></li>
+        <li><i>弐</i><div><b>江戸の終わりごろまで、さかのぼる</b><span>古い手書きの戸籍も読み解き、ご先祖さまのお名前・土地・時代をたどります。</span></div></li>
+        <li><i>参</i><div><b>和紙の家系図に仕上げる</b><span>仏壇や床の間にも飾れる、品のある一枚に。</span></div></li>
+        <li><i>肆</i><div><b>ご先祖さまの物語もお届け</b><span>見どころや生きた時代のお話を、解説書やオンラインでお伝えします。</span></div></li>
+      </ul>
+    </div>
+    <div class="you">
+      <h3>あなたがすることは、これだけ</h3>
+      <div class="st"><span>① LINEで相談</span><u>→</u><span>② 委任状に名前を書く</span><u>→</u><span>③ 家系図が届く</span></div>
+      <p>料金はご希望の内容によって変わるため、公式LINEでご案内しています。</p>
+    </div>
   </div>
 </section>
 
