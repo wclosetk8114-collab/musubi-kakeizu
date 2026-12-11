@@ -4,7 +4,8 @@ const store = require('./_store');
 const { askSegment, FIRST } = require('./_steps');
 const { kamonMessages, KAMON_GUIDE, KAMON_GIFT } = require('./_kamon');
 const { giftMenu, shindan, machiuke, kakun } = require('./_tokuten');
-const { handleSeminar } = require('./_seminar');
+const { handleSeminar, seminarReport } = require('./_seminar');
+const { lpCounts, formatCounts } = require('./_pv');
 
 const quick = {
   items: [
@@ -118,6 +119,15 @@ async function handle(ev) {
     return reply(ev.replyToken, [{ type: 'text', text: `あなたのIDです：\n${userId}` }]);
   }
   if (/^集計$/.test(t) && userId === process.env.ADMIN_LINE_USER_ID) return replyStats(ev);
+  if (/^セミナー(申込み?|申し込み|集計)?$/.test(t) && userId === process.env.ADMIN_LINE_USER_ID) return reply(ev.replyToken, [{ type: 'text', text: await seminarReport() }]);
+  if (/^アクセス$/.test(t) && userId === process.env.ADMIN_LINE_USER_ID) { // LPごとのアクセス（7日・30日）
+    await reply(ev.replyToken, [{ type: 'text', text: 'LPごとのアクセスを集計しています。少しお待ちください。' }]);
+    try {
+      const [w, m] = await Promise.all([lpCounts(7), lpCounts(30)]);
+      await push(userId, [{ type: 'text', text: `【LPごとのアクセス】\n訪問者数／表示回数\n\n${formatCounts('この7日', w)}\n\n${formatCounts('この30日', m)}\n\n※ 訪問者は、同じ人が何回見ても1人と数えます` }]);
+    } catch (e) { console.error('access', String(e).slice(0, 200)); await push(userId, [{ type: 'text', text: '集計に失敗しました。時間をおいてもう一度「アクセス」と送ってください。' }]); }
+    return;
+  }
   if (await handleSeminar(ev, userId, t)) return; // 12/16 セミナーの申込み
   // 個人／経営者の選びなおし（文字で送られてきたとき）
   if (/^(個人・ご家族|経営者)として知りたい$/.test(t)) return setSegment(ev, userId, t.startsWith('経営者') ? 'keiei' : 'spi');

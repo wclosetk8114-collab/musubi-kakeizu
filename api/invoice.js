@@ -83,7 +83,7 @@ td{border:1px solid #CBBF9F;padding:2.6mm}td.n{text-align:right;white-space:nowr
 </table>
 <div class="box"><h3>お振込先</h3>ゆうちょ銀行　〇〇八（ゼロゼロハチ）支店<br>普通　2311733<br>口座名義：ツチヤ　チホ<br>
 <small>※恐れ入りますが、お振込手数料はご負担頂きますようお願い申し上げます。</small></div>
-<div class="foot">・戸籍の取得にかかる役所の手数料・郵送費は実費として、別途ご請求いたします。<br>・お振込みを確認しだい、委任状と返信用封筒をお送りし、調査を開始します。<br>・戸籍の取り寄せに着手する前（委任状のご返送前）のキャンセルは、全額返金いたします。</div>
+<div class="foot">・お振込みを確認しだい、委任状と返信用封筒をお送りし、調査を開始します。</div>
 </div></body></html>`;
 }
 
