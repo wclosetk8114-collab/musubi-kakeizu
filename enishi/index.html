@@ -228,6 +228,26 @@ footer img{width:70px;margin:0 auto 10px}
   </div>
 </section>
 
+<style>.movie{padding-block:72px;background:linear-gradient(180deg,transparent,rgba(239,220,224,.45))}
+.yt{position:relative;display:block;max-width:720px;margin:32px auto 0;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#2a1a1e;border:1px solid var(--gold-lt);box-shadow:0 0 0 6px rgba(184,149,74,.12),0 20px 44px rgba(78,21,40,.2);cursor:pointer;padding:0;width:100%}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:linear-gradient(180deg,#8E3B58,#6E2440 55%,#561A30);border:1.5px solid #E6CF9A;box-shadow:0 8px 20px rgba(60,15,30,.4)}
+.yt .play::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #FFF6EC}
+.yt:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.movie .cap{margin-top:16px;font-size:14px;color:var(--ink-2)}</style>
+<section class="movie">
+  <div class="wrap center">
+    <span class="eyebrow">動画でわかる</span>
+    <h2 class="h2">「ちっぽけな自分」が、<br><em>「尊い存在」に変わる。</em></h2>
+    <button class="yt" type="button" data-id="MNpnVwoMwpc" aria-label="動画を再生：家系図をつくると「ちっぽけな自分」が「尊い存在」に変わる">
+      <img src="https://i.ytimg.com/vi/MNpnVwoMwpc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+      <span class="play" aria-hidden="true"></span>
+    </button>
+    <p class="cap">代表つっちーが、家系図をつくる意味をお話ししています。</p>
+  </div>
+</section>
+<script>document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&playsinline=1';f.title='家系図をつくると「ちっぽけな自分」が「尊い存在」に変わる';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceChildren(f);b.style.cursor='default';},{once:true});});</script>
+
 <section class="about">
   <div class="wrap center">
     <span class="eyebrow">結び 家系図とは</span>
