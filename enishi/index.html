@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ご先祖さまとつながる家系図｜結び 家系図</title>
-<meta name="description" content="ご先祖さまとつながると、人生の流れがやさしく整いはじめます。戸籍から150〜200年前までたどる本格家系図「結び 家系図」。ご相談は公式LINEから、無料です。">
+<title>ルーツを知ることは、自分を大切にするきっかけになる｜結び 家系図</title>
+<meta name="description" content="ルーツを知ることは、自分を大切にするきっかけになる。ご先祖さまの名前と物語を、未来へつなぐ一枚に。戸籍から150〜200年前までたどる本格家系図「結び 家系図」。ご相談は公式LINEから、無料です。">
 <link rel="canonical" href="https://musubi-kakeizu.vercel.app/enishi/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ご先祖さまとつながる家系図｜結び 家系図">
+<meta property="og:title" content="ルーツを知ることは、自分を大切にするきっかけになる｜結び 家系図">
 <meta property="og:description" content="あなたの後ろには、1,024人のご先祖さま。戸籍からたどる本格家系図で、受け継いだ命とご縁に出会う。">
 <meta property="og:url" content="https://musubi-kakeizu.vercel.app/enishi/">
 <meta property="og:image" content="https://musubi-kakeizu.vercel.app/enishi/ogp.jpg">
@@ -17,16 +17,17 @@
 <style>
 :root{
   color-scheme: light;
-  --bg:#FBF8F3; --paper:#FFFFFF; --sakura:#F6E6E4; --sakura-dk:#D9A6A0; --lav:#EEEAF4;
-  --gold:#AD8A3F; --gold-lt:#D8C08A; --gold-dk:#8A6D2E; --ink:#3A3330; --ink-2:#6B625C; --line:#E7DCCB;
-  --cta:#06C755; --cta-dk:#04A346;
+  --bg:#F7F1E8; --paper:#FFFCF7; --sakura:#EFDCE0; --sakura-dk:#B98593; --lav:#EFE4E4;
+  --gold:#B8954A; --gold-lt:#DCC48E; --gold-dk:#8E6C2C; --ink:#3B2A2E; --ink-2:#6E5B5E; --line:#E6D6CB;
+  --plum:#6E2440; --plum-dk:#4E1528; --plum-lt:#8E3B58; --washi:#F1E7DA;
+  --cta:#7A2A47; --cta-dk:#4E1528;
   --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --goth:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--goth);font-size:17px;line-height:2;letter-spacing:.04em}
-h1,h2,h3{word-break:auto-phrase;font-family:var(--mincho);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.08em;line-height:1.6}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--goth);font-size:17px;line-height:2;letter-spacing:.04em}
+h1,h2,h3{word-break:auto-phrase;font-family:var(--mincho);font-weight:700;color:var(--plum);margin:0;text-wrap:balance;letter-spacing:.08em;line-height:1.6}
 p{margin:0}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -35,6 +36,7 @@ section{padding-block:88px;position:relative}
 .eyebrow{display:block;font-family:var(--mincho);color:var(--gold);font-size:14px;letter-spacing:.35em;margin-bottom:14px}
 .h2{font-size:clamp(22px,5.4vw,36px)}
 .h2 em{font-style:normal;color:var(--gold-dk)}
+.eyebrow{display:inline-block;background:linear-gradient(var(--plum-lt),var(--plum));color:#F7EBDD;border:1px solid var(--gold-lt);outline:1px solid rgba(184,149,74,.55);outline-offset:3px;padding:4px 18px;border-radius:4px;letter-spacing:.2em;font-size:14px;margin-bottom:22px}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto;color:var(--gold);max-width:300px}
 .orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
 .lead{color:var(--ink-2);max-width:34em;margin-inline:auto}
@@ -48,30 +50,38 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand b{font-family:var(--mincho);font-size:18px;letter-spacing:.25em;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--goth);font-weight:700;letter-spacing:.08em;text-decoration:none;border-radius:999px;transition:transform .2s,box-shadow .2s}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn-line{background:var(--cta);color:#fff;padding:20px 36px;font-size:19px;box-shadow:0 6px 0 var(--cta-dk)}
-.btn-line:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--cta-dk)}
-.btn-sm{padding:9px 18px;font-size:14px;box-shadow:0 3px 0 var(--cta-dk)}
-.btn small{display:block;font-size:12px;font-weight:500;opacity:.9;letter-spacing:.04em}
+.btn-line{background:linear-gradient(180deg,#8E3B58,var(--plum) 55%,var(--plum-dk));color:#FFF6EC;padding:20px 40px;font-family:var(--mincho);font-size:21px;letter-spacing:.14em;box-shadow:0 8px 22px rgba(78,21,40,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-line:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(78,21,40,.34),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-sm{padding:9px 20px;font-size:14px;box-shadow:0 3px 10px rgba(78,21,40,.25)}
+.btn small{display:block;font-family:var(--goth);font-size:12px;font-weight:500;opacity:.9;letter-spacing:.04em}
 .btn .t{display:flex;flex-direction:column;align-items:center;line-height:1.5}
 .free{display:inline-block;margin-top:14px;font-size:14px;color:var(--ink-2)}
 
 /* hero */
-.hero{padding-block:70px 90px;overflow:hidden;text-align:center;
-  background:radial-gradient(ellipse at 20% 20%,rgba(246,230,228,.95),transparent 55%),radial-gradient(ellipse at 85% 30%,rgba(238,234,244,.9),transparent 50%),radial-gradient(ellipse at 50% 110%,rgba(216,192,138,.35),transparent 60%),var(--bg)}
-.hero .mount{position:absolute;left:50%;bottom:-20px;width:min(760px,130%);transform:translateX(-50%);opacity:.55;pointer-events:none}
+.hero{padding-block:56px 80px;overflow:hidden;text-align:center;
+  background:linear-gradient(105deg,rgba(255,255,255,.75),transparent 28%),radial-gradient(ellipse at 50% 30%,rgba(255,250,240,.9),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(185,133,147,.28),transparent 60%)}
 .hero .inner{position:relative}
-.hero .sub{font-family:var(--mincho);color:var(--gold-dk);letter-spacing:.3em;font-size:15px}
-.hero h1{font-size:clamp(27px,7vw,52px);line-height:1.6;margin:22px 0 0}
-.hero h1 em{font-style:normal;color:var(--gold-dk)}
-.hero .copy{margin:26px auto 34px;max-width:28em;color:var(--ink-2);font-size:17px}
-.petal{position:absolute;width:22px;height:22px;opacity:.75;pointer-events:none}
+.hero .branch{position:absolute;left:-30px;top:170px;width:150px;opacity:.85;pointer-events:none}
+.hero .branch.r{left:auto;right:-30px;top:auto;bottom:120px;transform:scaleX(-1) rotate(10deg);width:120px;opacity:.6}
+.tag{display:inline-block;background:linear-gradient(var(--plum-lt),var(--plum));color:#F7EBDD;font-family:var(--mincho);font-size:clamp(15px,3.6vw,19px);letter-spacing:.14em;padding:8px 26px;border:1px solid var(--gold-lt);outline:1px solid rgba(184,149,74,.6);outline-offset:4px;border-radius:3px}
+.ringbox{position:relative;margin:34px auto 0;max-width:640px;padding:clamp(26px,6vw,46px) 6px}
+.ringbox .ring{position:absolute;inset:-6% -4%;width:108%;height:112%;pointer-events:none;overflow:visible}
+.hero h1{position:relative;font-size:clamp(26px,7.3vw,50px);line-height:1.42;letter-spacing:.06em;margin:0;color:var(--plum)}
+.hero .copy{position:relative;margin:22px auto 0;font-family:var(--mincho);color:var(--plum-dk);font-size:clamp(17px,4.4vw,22px);line-height:1.8;font-weight:600}
+.tree{margin:44px auto 0;max-width:600px;padding:12px;background:#FFFDF8;border:1px solid var(--gold-lt);box-shadow:0 0 0 6px rgba(184,149,74,.12),0 24px 50px rgba(78,21,40,.18);border-radius:4px}
+.tree img{width:100%}
+.hero .giftline{display:block;word-break:auto-phrase;text-wrap:balance;margin:34px auto 14px;font-family:var(--mincho);font-weight:600;letter-spacing:.1em;color:var(--plum-dk);font-size:15px}
+.sigrow{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px;color:var(--plum)}
+.sigrow img{width:44px}
+.sigrow b{font-family:var(--mincho);font-size:22px;letter-spacing:.18em;padding-left:18px;border-left:1px solid var(--gold)}
+.petal{position:absolute;width:22px;height:22px;opacity:.7;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .petal{animation:fall 14s linear infinite}
-  @keyframes fall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(520px) rotate(320deg)}}
+  .petal{animation:fall 16s linear infinite}
+  @keyframes fall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(900px) rotate(320deg)}}
 }
 
 /* worries */
-.worry{background:var(--paper)}
+.worry{background:rgba(255,252,247,.7)}
 .wlist{list-style:none;padding:0;margin:34px auto 0;max-width:600px;display:grid;gap:12px}
 .wlist li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px 16px 54px;position:relative;text-align:left}
 .wlist li::before{content:"";position:absolute;left:20px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--sakura);box-shadow:inset 0 0 0 2px var(--sakura-dk)}
@@ -79,8 +89,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .answer em{font-style:normal;color:var(--gold-dk);background:linear-gradient(transparent 62%,var(--sakura) 62%)}
 
 /* 1024 */
-.num{background:linear-gradient(180deg,var(--bg),var(--lav) 120%)}
-.big{font-family:var(--mincho);font-size:clamp(64px,18vw,120px);color:var(--gold);line-height:1.1;letter-spacing:.02em;margin:10px 0}
+.num{background:linear-gradient(180deg,transparent,rgba(239,220,224,.55) 120%)}
+.big{font-family:var(--mincho);font-size:clamp(64px,18vw,120px);color:var(--plum);line-height:1.1;letter-spacing:.02em;margin:10px 0}
 .big small{font-size:.3em;color:var(--ink)}
 .gens{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:26px auto;max-width:560px;font-size:13px;color:var(--ink-2);line-height:1.5}
 .gens span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:80px}
@@ -94,7 +104,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .note{font-size:13px;color:var(--ink-2);margin-top:18px;text-align:center}
 
 /* about */
-.about{background:var(--paper)}
+.about{background:rgba(255,252,247,.7)}
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:34px}
 .ab img{border-radius:14px;box-shadow:0 12px 40px rgba(138,109,46,.18)}
 .ab ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
@@ -135,12 +145,12 @@ details p{margin-top:10px;font-size:15px;color:var(--ink-2);line-height:1.9}
 .app{margin-top:28px;font-size:14px;color:var(--ink-2)}
 .app a{color:var(--gold-dk)}
 
-footer{background:#F2ECE2;color:var(--ink-2);font-size:12px;padding-block:30px;text-align:center;line-height:1.9}
+footer{background:#EFE3DA;color:var(--ink-2);font-size:12px;padding-block:30px;text-align:center;line-height:1.9}
 footer a{color:inherit}
 footer img{width:70px;margin:0 auto 10px}
 
 .fixed{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));background:rgba(251,248,243,.95);border-top:1px solid var(--line);display:none}
-.fixed .btn{width:100%;padding:14px 10px;font-size:16px}
+.fixed .btn{width:100%;padding:14px 10px;font-size:17px}
 
 @media (max-width:640px){
   body{font-size:16px}
@@ -152,6 +162,8 @@ footer img{width:70px;margin:0 auto 10px}
   .top .btn-sm{display:none}
   .fixed{display:block}
   footer{padding-bottom:100px}
+  .hero .branch{width:90px;left:-34px;top:120px;opacity:.6}
+  .hero .branch.r{display:none}
 }
 </style>
 <script>/* 紹介リンク（?by=名前 / ?ref=P-コード）を覚えて、申し込みフォームに入れる */(function(){try{var q=new URLSearchParams(location.search);var c=q.get("ref")||"";if(/^P-[A-Za-z0-9]{4,12}$/.test(c))localStorage.setItem("musubi.ref",c.toUpperCase());var by=(q.get("by")||"").trim().slice(0,40);if(by)localStorage.setItem("musubi.by",by);}catch(e){}})();</script>
@@ -165,24 +177,30 @@ footer img{width:70px;margin:0 auto 10px}
 <a class="smn-bar" href="#seminar" data-smn-end="2026-12-16T22:30:00+09:00">12/16(水) 21:30〜 無料オンライン講座「150年前のご先祖さまに会いにいく夜」受付中<span>くわしく見る</span></a>
 
 <section class="hero" id="top">
-  <svg class="petal" style="left:8%;top:-10px;animation-delay:0s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#E9BDB7"/></svg>
-  <svg class="petal" style="left:78%;top:-30px;animation-delay:-5s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#E9BDB7"/></svg>
-  <svg class="petal" style="left:55%;top:-20px;animation-delay:-9s;width:16px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#D8C08A"/></svg>
-  <svg class="petal" style="left:28%;top:-40px;animation-delay:-12s;width:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#E9BDB7"/></svg>
-  <img class="mount" src="mount.webp" alt="">
+  <svg class="petal" style="left:8%;top:-10px;animation-delay:0s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#B98593"/></svg>
+  <svg class="petal" style="left:80%;top:-30px;animation-delay:-6s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#B98593"/></svg>
+  <svg class="petal" style="left:52%;top:-20px;animation-delay:-10s;width:15px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 3 3 7 0 10C7 9 7 5 10 2z" fill="#D8C08A"/></svg>
+  <svg class="branch" viewBox="0 0 150 200" aria-hidden="true"><g fill="none" stroke="#7A3A50" stroke-width="2.2" stroke-linecap="round"><path d="M0 120C40 110 80 80 140 30"/><path d="M50 106c10-20 20-30 36-40M88 74c12 4 26 2 40-6M70 92c-6 14-6 28 0 44"/></g><g fill="#A35A72" opacity=".85"><path d="M140 30c-14-2-22 4-24 14 12 2 22-4 24-14z"/><path d="M128 68c-10-8-20-8-26 0 8 8 18 8 26 0z"/><path d="M86 66c-2-14 4-24 16-26 2 12-4 22-16 26z"/><path d="M70 136c-10-6-12-16-6-24 10 6 12 16 6 24z"/><path d="M110 50c-12-4-20 0-24 8 10 4 20 2 24-8z"/><path d="M40 112c-6-10-4-20 4-24 6 10 4 20-4 24z"/></g></svg>
+  <svg class="branch r" viewBox="0 0 150 200" aria-hidden="true"><g fill="none" stroke="#7A3A50" stroke-width="2.2" stroke-linecap="round"><path d="M0 120C40 110 80 80 140 30"/><path d="M50 106c10-20 20-30 36-40M88 74c12 4 26 2 40-6"/></g><g fill="#A35A72" opacity=".8"><path d="M140 30c-14-2-22 4-24 14 12 2 22-4 24-14z"/><path d="M128 68c-10-8-20-8-26 0 8 8 18 8 26 0z"/><path d="M86 66c-2-14 4-24 16-26 2 12-4 22-16 26z"/></g></svg>
   <div class="wrap inner">
-    <p class="sub">ご先祖さまと、つながる家系図</p>
-    <h1>ご先祖さまと<br>つながると、<br>人生の流れが<br><em>やさしく整いはじめる。</em></h1>
-    <p class="copy">あなたが今ここにいるのは、たくさんのご先祖さまが命をつないでくれたから。<br>戸籍をたどり、その方たちのお名前に、ひとりずつ会いにいきませんか。</p>
-    <a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener"><span class="t">公式LINEで詳しく見る<small>家系図のこと・料金をLINEでお届けします</small></span></a>
-    <div><span class="free">登録は無料・しつこい営業はしません</span></div><span class="gift-mini">LINE登録で無料プレゼント3つ（家紋・さかのぼり診断・待ち受け画像）</span>
+    <span class="tag">ご先祖さまとつながる家系図</span>
+    <div class="ringbox">
+      <svg class="ring" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#B8954A" stroke-linecap="round"><path d="M178 52C150 14 90 4 52 22 12 42 2 96 18 136c18 44 70 62 112 54 46-8 66-46 62-88" stroke-width="1.6" opacity=".9"/><path d="M186 70c-6-24-30-48-62-58" stroke-width="3.2" opacity=".55"/><path d="M24 150c-12-20-16-44-10-66" stroke-width="2.6" opacity=".45"/></g></svg>
+      <h1>ルーツを知ることは、<br>自分を大切にする<br>きっかけになる。</h1>
+      <p class="copy">ご先祖さまの名前と物語を、<br>未来へつなぐ一枚に。</p>
+    </div>
+    <div class="tree"><img src="kakeizu.jpg" width="900" height="1060" alt="戸籍からたどった本格家系図の見本"></div>
+    <span class="giftline">LINE登録で、家紋の意味と画像を無料プレゼント</span>
+    <a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener"><span class="t">詳しく見る<small>家系図のこと・料金を公式LINEでお届けします</small></span></a>
+    <div><span class="free">登録は無料・しつこい営業はしません</span></div>
+    <div class="sigrow"><img src="mark.png" alt=""><b>結び 家系図</b></div>
   </div>
 </section>
 
 <section class="worry">
   <div class="wrap center">
     <span class="eyebrow">こんな想い、ありませんか</span>
-    <h2 class="h2">ふと、ご先祖さまのことが<br>気になるときがある。</h2>
+    <h2 class="h2">自分のルーツを、<br>ふと知りたくなるときがある。</h2>
     <ul class="wlist">
       <li>最近、なんとなく流れが止まっている気がする</li>
       <li>親や祖父母のことを、よく思い出すようになった</li>
@@ -190,14 +208,14 @@ footer img{width:70px;margin:0 auto 10px}
       <li>自分はなんのために生まれてきたのか、知りたい</li>
       <li>子どもや孫に、家のことをきちんと残しておきたい</li>
     </ul>
-    <p class="answer">それは、ご先祖さまからの<br><em>「そろそろ、会いにおいで」</em>の合図かもしれません。</p>
+    <p class="answer">それは、ご先祖さまの名前と物語に<br><em>会いにいくタイミング</em>なのかもしれません。</p>
   </div>
 </section>
 
 <section class="num">
   <div class="wrap center">
     <span class="eyebrow">あなたの後ろにいる人たち</span>
-    <h2 class="h2">10代さかのぼると、ご先祖さまは</h2>
+    <h2 class="h2">あなたへつながる命は、<br>10代さかのぼると</h2>
     <p class="big">1,024<small>人</small></p>
     <div class="gens">
       <span>父母<b>2人</b></span><span>祖父母<b>4人</b></span><span>曽祖父母<b>8人</b></span><span>5代前<b>32人</b></span><span>10代前<b>1,024人</b></span>
@@ -208,11 +226,11 @@ footer img{width:70px;margin:0 auto 10px}
 
 <section>
   <div class="wrap center">
-    <span class="eyebrow">ご先祖さまとつながると</span>
-    <h2 class="h2">受け継いだものに気づくと、<br><em>心の向きが変わっていく。</em></h2>
+    <span class="eyebrow">ルーツを知ると</span>
+    <h2 class="h2">受け継いだものに気づくと、<br><em>自分を大切にできる。</em></h2>
     <div class="cards">
-      <div class="card"><h3>自然と、感謝がわいてくる</h3><p>お名前と生きた時代を知ると、手を合わせる時間が「お願い」から「ありがとう」に変わっていきます。</p></div>
       <div class="card"><h3>自分を大切にできる</h3><p>受け継いだ気質や才能に気づくと、「私はこれでいい」と思える。自分の軸が、すっと定まります。</p></div>
+      <div class="card"><h3>自然と、感謝がわいてくる</h3><p>名前と生きた時代を知ると、手を合わせる時間が「お願い」から「ありがとう」に変わっていきます。</p></div>
       <div class="card"><h3>ご縁を大切にしたくなる</h3><p>出会いのひとつひとつが、ご先祖さまから続く流れの中にある。そう思えると、人との縁が深まります。</p></div>
       <div class="card"><h3>家族の会話が増える</h3><p>家系図を囲むと、「この人はね…」と昔話が始まります。家族の絆を結び直すきっかけに。</p></div>
     </div>
@@ -223,7 +241,7 @@ footer img{width:70px;margin:0 auto 10px}
 <section class="about">
   <div class="wrap center">
     <span class="eyebrow">結び 家系図とは</span>
-    <h2 class="h2">戸籍をたどり、<br>150〜200年前のご先祖さまへ。</h2>
+    <h2 class="h2">戸籍をたどり、<br>150〜200年前の名前と物語へ。</h2>
     <div class="ab">
       <img src="tree.jpg" width="805" height="895" alt="和紙に仕立てた家系図のイメージ">
       <ul style="text-align:left">
@@ -239,7 +257,7 @@ footer img{width:70px;margin:0 auto 10px}
 <section>
   <div class="wrap center">
     <span class="eyebrow">ご相談からお届けまで</span>
-    <h2 class="h2">ご先祖さまに会いにいく、5つのステップ</h2>
+    <h2 class="h2">ルーツに出会う、5つのステップ</h2>
     <ol class="flow">
       <li><div><b>公式LINEでお問い合わせ</b><span>知っているご家族のこと、気になっていることをお聞かせください。</span></div></li>
       <li><div><b>委任状をいただく</b><span>書き方はていねいにご案内します。郵送でもスマホでも大丈夫です。</span></div></li>
@@ -312,8 +330,8 @@ footer img{width:70px;margin:0 auto 10px}
 </div></div></section>
 <script>(function(){var n=Date.now();document.querySelectorAll('[data-smn-end]').forEach(function(e){if(n>Date.parse(e.getAttribute('data-smn-end')))e.style.display='none';});})();</script>
 <style>.gift{padding:56px 0;background:var(--washi,#EFEAE0)}.gift .gw{max-width:880px;margin:0 auto;padding:0 16px;text-align:center}
-.gift .gfree{display:inline-block;background:var(--gold,#AD8A3F);color:#fff;font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 18px;border-radius:999px;margin-bottom:12px}
-.gift h2{font-family:"Shippori Mincho",serif;font-size:clamp(24px,5vw,34px);line-height:1.45;margin:0 0 26px;color:inherit}
+.gift .gfree{display:inline-block;background:var(--plum);color:#fff;font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 18px;border-radius:999px;margin-bottom:12px}
+.gift h2{font-family:"Shippori Mincho",serif;font-size:clamp(24px,5vw,34px);line-height:1.45;margin:0 0 26px;color:var(--plum)}
 .gift h2 em{font-style:normal;color:var(--gold-dk,#8A6D2E);font-size:1.25em}
 .gift .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
 .gift .gc{background:#fff;border:1px solid var(--line,#D9CFBC);border-radius:10px;padding:18px 12px;color:#1F2A24}
@@ -339,9 +357,9 @@ footer img{width:70px;margin:0 auto 10px}
   <img class="mount" src="mount.webp" alt="">
   <div class="wrap in">
     <span class="eyebrow">まずは、お話から</span>
-    <h2 class="h2">ご先祖さまは、<br>あなたに会えるのを<br><em>ずっと待っています。</em></h2>
+    <h2 class="h2">ご先祖さまの名前と物語を、<br><em>未来へつなぐ一枚に。</em></h2>
     <div class="orn">✿</div>
-    <a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener"><span class="t">公式LINEで詳しく見る<small>友だち追加するだけで、詳細が届きます</small></span></a>
+    <a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener"><span class="t">詳しく見る<small>公式LINEに友だち追加するだけで、詳細が届きます</small></span></a>
     <div><span class="free">登録は無料・しつこい営業はしません</span></div>
     <p class="app">まずは気軽に知りたい方は、無料アプリ<a href="https://kakeiz-plus.vercel.app/lp" target="_blank" rel="noopener">「継紋」</a>で苗字から家紋をのぞいてみてください。</p>
   </div>
@@ -354,7 +372,7 @@ footer img{width:70px;margin:0 auto 10px}
   © 結び 家系図
 </footer>
 
-<div class="fixed"><a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">公式LINEで詳しく見る</a></div>
+<div class="fixed"><a class="btn btn-line" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">詳しく見る（公式LINE）</a></div>
 
 <script defer src="/_vercel/insights/script.js"></script>
 <script>/* アクセス記録（毎朝のLINE集計用）と、最初にどこから来たかを覚える */(function(){try{var ls=localStorage,h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(/musubi-kakeizu/.test(h))h='';var u=new URLSearchParams(location.search).get('utm_source')||'';var v=ls.getItem('musubi.vid');if(!v){v=Math.random().toString(36).slice(2,12);ls.setItem('musubi.vid',v)}if((h||u)&&!ls.getItem('musubi.src'))ls.setItem('musubi.src',JSON.stringify({h:h,u:u,p:location.pathname,at:Date.now()}));var b=JSON.stringify({p:location.pathname,r:h,u:u,d:/Mobi|Android|iPhone/.test(navigator.userAgent)?'m':'pc',v:v});if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));else fetch('/api/track',{method:'POST',body:b,keepalive:true})}catch(e){}})();</script>
