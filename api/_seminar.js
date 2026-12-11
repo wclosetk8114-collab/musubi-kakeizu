@@ -5,8 +5,8 @@ const { reply, notifyAdmin } = require('./_lib');
 const store = require('./_store');
 
 const SEMINARS = {
-  keiei: { title: '経営者のための家紋×家系図講座', when: '12月16日（水）20:00〜21:00', date: '2026-12-16', env: 'SEMINAR_URL_KEIEI', gift: '家訓づくりシート' },
-  spi: { title: '150年前のご先祖さまに会いにいく夜', when: '12月16日（水）21:30〜22:30', date: '2026-12-16', env: 'SEMINAR_URL_SPI', gift: '家族の聞き取りシート' },
+  keiei: { title: '経営者のための家紋×家系図講座', when: '12月16日（水）20:00〜21:00', date: '2026-12-16', env: 'SEMINAR_URL_KEIEI', gift: '想いを残す承継シート', giftPath: '/tokuten/shoukei/' },
+  spi: { title: '150年前のご先祖さまに会いにいく夜', when: '12月16日（水）21:30〜22:30', date: '2026-12-16', env: 'SEMINAR_URL_SPI', gift: '家族の聞き取りシート', giftPath: '/tokuten/kikitori/' },
 };
 
 const zoomUrl = (k) => process.env[SEMINARS[k].env] || '';
@@ -27,7 +27,7 @@ async function handleSeminar(ev, userId, t) {
   await store.saveUser(userId, { seminar: k, seminarAt: new Date().toISOString(), ...(cur && cur.seg ? {} : { seg: k, segAt: new Date().toISOString(), step: 0 }) });
   await reply(ev.replyToken, [{
     type: 'text',
-    text: `お申込みありがとうございます！\n受付が完了しました。\n\n■ ${s.title}\n■ ${s.when}\n■ Zoom・参加無料・カメラオフでもOK\n\n当日、あなたの家の家紋をご紹介します。\nよろしければ、このLINEに「苗字」を送ってください。\n\n参加URLは、前日と当日にこのLINEでお送りします。\n参加特典の「${s.gift}」は、終了後にお届けします。`,
+    text: `お申込みありがとうございます！\n受付が完了しました。\n\n■ ${s.title}\n■ ${s.when}\n■ Zoom・参加無料・カメラオフでもOK\n\n当日、あなたの家の家紋をご紹介します。\nよろしければ、このLINEに「苗字」を送ってください。\n\n参加URLは、前日と当日にこのLINEでお送りします。\n参加特典の「${s.gift}」は、終了後にこのLINEでお届けします。`,
   }]);
   await notifyAdmin(`【セミナー申込み】${s.title}\nLINEのID：${userId}`);
   return true;

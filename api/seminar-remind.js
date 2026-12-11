@@ -1,5 +1,5 @@
-/** セミナーのリマインド。毎日12時（日本時間）に呼ばれ、前日と当日だけ申込者にLINEを送る。 */
-const { push, notifyAdmin } = require('./_lib');
+/** セミナーのリマインド。毎日12時（日本時間）に呼ばれ、前日・当日はリマインド、翌日は参加特典を申込者にLINEで送る。 */
+const { push, notifyAdmin, SITE } = require('./_lib');
 const store = require('./_store');
 const { SEMINARS, zoomUrl } = require('./_seminar');
 
@@ -12,12 +12,19 @@ module.exports = async (req, res) => {
 
   const today = jstDate(Date.now());
   const tomorrow = jstDate(Date.now() + 864e5);
+  const yesterday = jstDate(Date.now() - 864e5);
   const users = await store.listUsers();
   let sent = 0;
   const missingUrl = new Set();
   for (const u of users) {
     const s = u.seminar && SEMINARS[u.seminar];
     if (!s || u.blocked) continue;
+    // 翌日：参加特典をお届け
+    if (s.date === yesterday && !u.giftSent) {
+      const r = await push(u.userId, [{ type: 'template', altText: `参加特典「${s.gift}」`, template: { type: 'buttons', text: `昨日はセミナーへのお申込み、ありがとうございました。\n参加特典「${s.gift}」をお届けします。`.slice(0, 160), actions: [{ type: 'uri', label: 'シートを開く', uri: SITE + s.giftPath }] } }]);
+      if (r && r.ok) { await store.saveUser(u.userId, { giftSent: new Date().toISOString() }); sent++; }
+      continue;
+    }
     const isToday = s.date === today, isEve = s.date === tomorrow;
     const flag = isToday ? 'remindDay' : isEve ? 'remindEve' : null;
     if (!flag || u[flag]) continue;

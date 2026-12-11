@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>家族の聞き取りシート｜結び 家系図</title>
+<meta name="description" content="結び 家系図 セミナー参加特典。ご両親や親戚に、ご先祖さまのお名前・生まれた土地・どんな人だったかを聞き取って書き残すワークシートです。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EEE6;--paper:#FFFDF9;--ink:#3A3330;--gold:#AD8A3F;--gold2:#8A6D2E;--sub:#6B625C;--line:#E7DCCB;--mincho:'Shippori Mincho',serif;--goth:'Zen Kaku Gothic New',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--goth);-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:5;background:rgba(28,35,64,.96);color:#EDE3C8;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;font-family:var(--mincho);font-size:13px}
+.bar button{border:0;background:linear-gradient(135deg,#C2A15A,#9A7B3F);color:#fff;font-family:var(--mincho);font-weight:700;font-size:13px;padding:9px 14px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.howto{max-width:794px;margin:18px auto 0;padding:0 14px;font-size:13px;line-height:1.85;color:var(--sub)}
+.page{width:100%;max-width:794px;margin:18px auto;background:var(--paper);box-shadow:0 8px 30px rgba(28,35,64,.10);padding:46px 44px 40px;position:relative;overflow:hidden}
+.page:before{content:"";position:absolute;inset:14px;border:1px solid rgba(173,138,63,.45);pointer-events:none}
+.page:after{content:"";position:absolute;inset:19px;border:.5px solid rgba(173,138,63,.25);pointer-events:none}
+.ink{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;opacity:.85}
+.inner{position:relative;z-index:1}
+.brand{font-family:var(--mincho);font-size:11px;letter-spacing:.35em;color:var(--gold2);text-align:center}
+.cover-t{font-family:var(--mincho);font-weight:800;font-size:40px;line-height:1.5;text-align:center;margin:40px 0 6px;letter-spacing:.12em}
+.cover-s{font-family:var(--mincho);text-align:center;font-size:15px;color:var(--gold2);letter-spacing:.3em}
+.seal{width:110px;height:110px;margin:34px auto;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--mincho);font-weight:700;color:var(--gold2);font-size:22px;letter-spacing:.1em;writing-mode:vertical-rl}
+.p{font-family:var(--mincho);font-size:14.5px;line-height:2.05;margin:10px 0}
+h2{font-family:var(--mincho);font-weight:700;font-size:21px;margin:6px 0 4px;display:flex;align-items:baseline;gap:12px}
+h2 small{font-size:12px;color:var(--gold2);letter-spacing:.25em;font-weight:600}
+.lead2{font-size:13px;color:var(--sub);line-height:1.85;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.flow div{border:1px solid var(--line);background:#fff;padding:14px 10px;text-align:center;font-family:var(--mincho);font-size:13px;line-height:1.7}
+.flow b{display:block;color:var(--gold2);font-size:11px;letter-spacing:.2em;margin-bottom:4px}
+.ex{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.ex h3{font-family:var(--mincho);font-size:14px;color:var(--gold2);margin-bottom:8px;letter-spacing:.1em}
+.ex li{list-style:none;font-family:var(--mincho);font-size:13.5px;line-height:1.9;margin-bottom:6px;padding-left:1em;text-indent:-1em}
+.ex li:before{content:"・"}
+.q{margin:14px 0 4px;font-family:var(--mincho);font-weight:700;font-size:14.5px;line-height:1.7}
+.q span{color:var(--gold2);margin-right:6px}
+.qh{font-size:12px;color:var(--sub);margin-bottom:4px;line-height:1.7}
+.w{min-height:62px;border:0;background-image:linear-gradient(transparent 30px,var(--line) 30px,var(--line) 31px,transparent 31px);background-size:100% 31px;line-height:31px;font-family:var(--mincho);font-size:15px;color:var(--ink);padding:0 2px;outline:none;white-space:pre-wrap;word-break:break-all}
+.w.l3{min-height:93px}.w.l4{min-height:124px}
+.w:empty:before{content:attr(data-ph);color:#B9B1A0}
+.w:focus{background-color:rgba(173,138,63,.05)}
+.kw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.kw .w{border:1px solid var(--line);background-image:none;background:#fff;text-align:center;min-height:52px;line-height:50px}
+.kakun{margin-top:12px;border:1px solid var(--gold);background:#fff;padding:22px 24px}
+.kakun .t{font-family:var(--mincho);text-align:center;font-weight:800;font-size:22px;letter-spacing:.5em;color:var(--ink);margin-bottom:10px}
+.kakun .it{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.kakun .no{font-family:var(--mincho);font-weight:800;color:var(--gold2);font-size:18px;line-height:31px;white-space:nowrap}
+.kakun .w{flex:1;font-size:17px;font-weight:700}
+.sign{display:flex;justify-content:flex-end;gap:14px;margin-top:16px;font-family:var(--mincho);font-size:14px;align-items:flex-end}
+.sign .w{width:200px;min-height:31px}
+.info{margin-top:22px;background:var(--ink);color:#EDE3C8;padding:18px 20px;font-family:var(--mincho);font-size:13.5px;line-height:1.95;position:relative;z-index:1}
+.info b{color:#E2C98C}
+.info a{color:#E2C98C}
+.pg{position:absolute;bottom:26px;right:34px;font-family:var(--mincho);font-size:10px;color:var(--gold2);letter-spacing:.2em;z-index:1}
+@media (max-width:600px){.page{padding:36px 24px 34px}.cover-t{font-size:30px}.flow,.kw{grid-template-columns:1fr}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}.bar,.howto{display:none}
+  .page{width:210mm;height:297mm;max-width:none;margin:0;box-shadow:none;page-break-after:always;padding:16mm 15mm 14mm}
+  .page:last-child{page-break-after:auto}
+  .w:empty:before{content:""}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 6px;font-family:var(--mincho);font-size:13px}
+.tbl th{background:#F3EEE2;font-weight:700;color:var(--gold2);padding:8px 6px;border:1px solid var(--line);font-size:12px;letter-spacing:.05em}
+.tbl td{border:1px solid var(--line);background:#fff;padding:0;height:38px;vertical-align:middle}
+.tbl td.h{background:#FAF7F0;padding:6px 8px;width:22%;font-size:12.5px;line-height:1.5}
+.tbl td .w{min-height:36px;line-height:36px;background-image:none;padding:0 8px;font-size:14px}
+.ck{list-style:none;margin:6px 0 4px}
+.ck li{display:flex;gap:10px;align-items:flex-start;font-family:var(--mincho);font-size:14px;line-height:1.8;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ck input{width:18px;height:18px;margin-top:4px;accent-color:var(--gold2);flex:none}
+.tip{background:#fff;border:1px solid var(--line);padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.85;color:var(--sub)}
+.tip b{color:var(--ink);font-family:var(--mincho)}
+@media (max-width:600px){.tbl{font-size:12px}.tbl td.h{width:30%}}
+</style>
+</head>
+<body>
+<div class="bar"><span>結び 家系図｜家族の聞き取りシート</span><button onclick="window.print()">印刷・PDFで保存</button></div>
+<p class="howto">このページにそのまま書き込めます（書いた内容はこの端末に残ります）。紙に書きたい方は「印刷・PDFで保存」からA4で印刷してください。</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2340" stop-opacity=".13"/><stop offset="1" stop-color="#1C2340" stop-opacity="0"/></linearGradient>
+<symbol id="mt" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="url(#mg)" d="M0 120 C60 90 110 100 160 70 C210 40 250 70 290 90 C330 110 380 50 440 40 C500 30 540 80 590 95 C640 108 700 80 800 75 L800 200 L0 200Z"/><path fill="url(#mg)" d="M0 165 C70 140 130 130 190 140 C250 150 290 120 350 118 C410 116 450 145 510 150 C570 155 640 130 700 135 C750 139 780 150 800 155 L800 200 L0 200Z"/></symbol>
+</defs></svg>
+
+<!-- 1枚目：表紙 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <p class="brand">結び 家系図　セミナー参加特典</p>
+    <h1 class="cover-t">家族の聞き取りシート</h1>
+    <p class="cover-s">ご先祖さまに会いにいくための</p>
+    <div class="seal">聞書</div>
+    <p class="p">おじいちゃん、おばあちゃんのご両親のお名前。どこで生まれ、どんな仕事をして、どんな人だったのか。</p>
+    <p class="p">戸籍には、お名前や生まれた土地は残っています。けれど<b>「どんな人だったか」</b>は、覚えているご家族に聞くしかありません。そして、それを聞けるのは今のうちだけです。</p>
+    <p class="p">このシートを手に、ご両親や親戚に話を聞いてみてください。お盆やお正月、ご家族が集まるときがおすすめです。</p>
+    <div class="flow">
+      <div><b>STEP 1</b>お名前と<br>生まれた土地を聞く</div>
+      <div><b>STEP 2</b>家のことを<br>聞く</div>
+      <div><b>STEP 3</b>どんな人だったかを<br>聞く</div>
+    </div>
+    <div class="tip"><b>聞くときのコツ</b><br>・「家系図を作りたいから」と目的を伝えると、話してもらいやすくなります<br>・わからないところは空けたままで大丈夫です<br>・古い写真やアルバムを一緒に見ると、思い出がよみがえりやすくなります</div>
+  </div>
+  <span class="pg">1 / 3</span>
+</section>
+
+<!-- 2枚目 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <h2><small>STEP 1</small>お名前と生まれた土地を聞く</h2>
+    <p class="lead2">わかる範囲で書いてください。生まれた年は「大正の終わりごろ」などでもかまいません。</p>
+    <p class="q"><span>①</span>聞いた相手と日付</p>
+    <div class="w " contenteditable data-k="who" data-ph="例：母（〇〇）・叔父（〇〇）／2026年12月30日"></div>
+    <p class="q"><span>②</span>父方のご先祖さま</p>
+    <table class="tbl"><tr><th>父方</th><th>お名前</th><th>生まれた年</th><th>生まれた土地</th></tr><tr><td class="h">祖父</td><td><div class="w " contenteditable data-k="f0_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f0_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f0_p" data-ph=""></div></td></tr><tr><td class="h">祖母</td><td><div class="w " contenteditable data-k="f1_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f1_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f1_p" data-ph=""></div></td></tr><tr><td class="h">曾祖父（祖父の父）</td><td><div class="w " contenteditable data-k="f2_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f2_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f2_p" data-ph=""></div></td></tr><tr><td class="h">曾祖母（祖父の母）</td><td><div class="w " contenteditable data-k="f3_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f3_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f3_p" data-ph=""></div></td></tr><tr><td class="h">曾祖父（祖母の父）</td><td><div class="w " contenteditable data-k="f4_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f4_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f4_p" data-ph=""></div></td></tr><tr><td class="h">曾祖母（祖母の母）</td><td><div class="w " contenteditable data-k="f5_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="f5_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="f5_p" data-ph=""></div></td></tr></table>
+    <p class="q"><span>③</span>母方のご先祖さま</p>
+    <table class="tbl"><tr><th>母方</th><th>お名前</th><th>生まれた年</th><th>生まれた土地</th></tr><tr><td class="h">祖父</td><td><div class="w " contenteditable data-k="m0_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m0_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m0_p" data-ph=""></div></td></tr><tr><td class="h">祖母</td><td><div class="w " contenteditable data-k="m1_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m1_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m1_p" data-ph=""></div></td></tr><tr><td class="h">曾祖父（祖父の父）</td><td><div class="w " contenteditable data-k="m2_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m2_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m2_p" data-ph=""></div></td></tr><tr><td class="h">曾祖母（祖父の母）</td><td><div class="w " contenteditable data-k="m3_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m3_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m3_p" data-ph=""></div></td></tr><tr><td class="h">曾祖父（祖母の父）</td><td><div class="w " contenteditable data-k="m4_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m4_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m4_p" data-ph=""></div></td></tr><tr><td class="h">曾祖母（祖母の母）</td><td><div class="w " contenteditable data-k="m5_n" data-ph=""></div></td><td><div class="w " contenteditable data-k="m5_y" data-ph=""></div></td><td><div class="w " contenteditable data-k="m5_p" data-ph=""></div></td></tr></table>
+  </div>
+  <span class="pg">2 / 3</span>
+</section>
+
+<!-- 3枚目 -->
+<section class="page">
+  <svg class="ink"><use href="#mt" width="100%" height="200"/></svg>
+  <div class="inner">
+    <h2><small>STEP 2</small>家のことを聞く</h2>
+    <p class="q"><span>④</span>本籍地（戸籍がある場所）<small style="font-weight:500;color:var(--sub);font-size:12px">　家系図づくりでいちばん大切な手がかりです</small></p>
+    <div class="w l3" contenteditable data-k="honseki" data-ph="例：父方　〇〇県〇〇市／母方　〇〇県〇〇郡"></div>
+    <p class="q"><span>⑤</span>家紋・お墓のある場所・菩提寺</p>
+    <div class="w l3" contenteditable data-k="kamon" data-ph="例：家紋は丸に橘。お墓は〇〇寺"></div>
+    <h2 style="margin-top:22px"><small>STEP 3</small>どんな人だったかを聞く</h2>
+    <p class="q"><span>⑥</span>どんな仕事をしていた？ どんな暮らしだった？</p>
+    <div class="w l3" contenteditable data-k="work" data-ph="例：ひいおじいちゃんは村で桶をつくる職人だった"></div>
+    <p class="q"><span>⑦</span>口ぐせ・大切にしていたこと・家に伝わる話</p>
+    <div class="w l3" contenteditable data-k="word" data-ph="例：「お天道さまが見ている」が口ぐせだった"></div>
+    <p class="q"><span>⑧</span>あなたに似ているところ</p>
+    <div class="w l3" contenteditable data-k="nita" data-ph="例：手先が器用なところ、人の世話を焼くところ"></div>
+    <div class="info">
+      <b>途中で名前がわからなくなった方へ。</b><br>
+      その先のご先祖さまは、戸籍をたどるとわかります。結び 家系図は、戸籍の取り寄せから読み解き、家系図の完成までを代わりに行います。このシートに書いた本籍地が、いちばんの手がかりになります。<br>
+      <a href="https://musubi-kakeizu.vercel.app/enishi/">musubi-kakeizu.vercel.app/enishi/</a>
+    </div>
+  </div>
+  <span class="pg">3 / 3</span>
+</section>
+
+<script>
+// 書いた内容は、この端末にだけ残す
+const KEY='musubi-kikitori-v1';let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+document.querySelectorAll('.w[data-k]').forEach(el=>{
+  if(saved[el.dataset.k])el.innerText=saved[el.dataset.k];
+  el.addEventListener('input',()=>{saved[el.dataset.k]=el.innerText.trim();if(!saved[el.dataset.k])el.innerHTML='';try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'));});
+});
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el=>{
+  el.checked=saved[el.dataset.k]==='1';
+  el.addEventListener('change',()=>{saved[el.dataset.k]=el.checked?'1':'';try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+});
+</script>
+<script>/* アクセス記録（毎朝のLINE集計用）と、最初にどこから来たかを覚える */(function(){try{var ls=localStorage,h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(/musubi-kakeizu/.test(h))h='';var u=new URLSearchParams(location.search).get('utm_source')||'';var v=ls.getItem('musubi.vid');if(!v){v=Math.random().toString(36).slice(2,12);ls.setItem('musubi.vid',v)}if((h||u)&&!ls.getItem('musubi.src'))ls.setItem('musubi.src',JSON.stringify({h:h,u:u,p:location.pathname,at:Date.now()}));var b=JSON.stringify({p:location.pathname,r:h,u:u,d:/Mobi|Android|iPhone/.test(navigator.userAgent)?'m':'pc',v:v});if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));else fetch('/api/track',{method:'POST',body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
