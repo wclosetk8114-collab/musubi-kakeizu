@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
     if (!String(d[k] || '').trim()) return res.status(400).json({ error: `${LABEL[k]}を入力してください。` });
   }
   if (!plan) return res.status(400).json({ error: 'プランを選んでください。' });
-  if (/_half$/.test(d.plan) && !halfActive()) return res.status(400).json({ error: '特別価格の受付は2026年12月31日で終了しました。通常価格でのお申込みは https://musubi-kakeizu.vercel.app/apply/ からお願いします。' });
+  if (/_half$/.test(d.plan) && !halfActive()) return res.status(400).json({ error: '特別価格の受付は2026年12月31日で終了しました。通常価格でのお申込みは https://musubi-kakeizu.com/apply/ からお願いします。' });
   if (!d.agree) return res.status(400).json({ error: '個人情報の取り扱いへの同意にチェックを入れてください。' });
 
   const card = d.pay !== 'invoice';

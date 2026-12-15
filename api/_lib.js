@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-const SITE = 'https://musubi-kakeizu.vercel.app';
+const SITE = 'https://musubi-kakeizu.com';
 const LINE_ID = '@051jipos';
 const LINE_ADD = 'https://lin.ee/xJ1k4d9';
 const TIMEREX = 'https://timerex.net/s/w.closet.k8114_1f8a/95f54795';

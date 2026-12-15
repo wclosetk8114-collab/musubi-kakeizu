@@ -7,4 +7,4 @@ Disallow: /sender/
 Disallow: /unsubscribe/
 Disallow: /docs/
 
-Sitemap: https://musubi-kakeizu.vercel.app/sitemap.xml
+Sitemap: https://musubi-kakeizu.com/sitemap.xml
