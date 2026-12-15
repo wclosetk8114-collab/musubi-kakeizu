@@ -138,7 +138,7 @@ section{padding-block:88px;position:relative}
 .dark .flow span{color:var(--on-dark-2)}
 .dark .flow li::before{background:rgba(255,255,255,.04)}
 /* プラン */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px;max-width:820px;margin-inline:auto;margin-top:40px;text-align:left}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 20px 22px;display:flex;flex-direction:column;position:relative;min-width:0}
 .plan.rec{border:2px solid var(--gold);box-shadow:0 12px 30px rgba(140,107,42,.16)}
 .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--forest);color:var(--gold-lt);font-size:12px;font-weight:700;letter-spacing:.1em;padding:3px 14px;border-radius:999px;white-space:nowrap}
@@ -335,62 +335,53 @@ footer b{display:block;font-family:var(--mincho);font-size:16px;letter-spacing:.
 <section id="plan">
   <div class="wrap center">
     <span class="eyebrow">家系図のプラン</span>
-    <h2 class="h2">3つのプランから、<br>選べます</h2>
-    <p class="lead">ちがいは「どこまでさかのぼるか」と「どう仕上げるか」の2つだけ。<br>どれも、戸籍の取り寄せからおまかせいただけます。</p>
+    <h2 class="h2">4つのプランから、<br>選べます</h2>
+    <p class="lead">ちがいは「どこまでさかのぼるか」と「どう仕上げるか」。<br>どれも、戸籍の取り寄せからおまかせいただけます。</p>
     <div class="plans">
       <div class="plan">
-        <span class="pn">はじまり</span><span class="pr">HAJIMARI</span>
-        <p class="who">まずは気軽に、<br>ルーツを知りたい方に</p>
+        <span class="pn">エントリー</span><span class="pr">ENTRY</span>
+        <p class="who">まずは直系のルーツを、<br>家系図として形にしたい方に</p>
         <dl>
-          <dt>さかのぼる</dt><dd>4代前まで<small>ひいひいおじいさま・おばあさまの世代</small></dd>
-          <dt>お届けのかたち</dt><dd>PDFの家系図<small>スマホやパソコンで見られます</small></dd>
-          <dt>ご先祖さまのお話</dt><dd>—</dd>
+          <dt>さかのぼる</dt><dd>直系 4代前まで<small>100〜120年前が目安</small></dd>
+          <dt>お届けのかたち</dt><dd>PDF・Excelでデータ納品<small>生没年月日を記載</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>解説書＋読み解きセッション（Zoom 45分）<small>ご先祖さまの動画（約30秒）つき</small></dd>
           <dt>お届けまで</dt><dd>1〜2ヶ月</dd>
         </dl>
       </div>
       <div class="plan rec">
         <span class="badge">おすすめ</span>
-        <span class="pn">ひもとき</span><span class="pr">HIMOTOKI</span>
-        <p class="who">仏壇や床の間に<br>飾りたい方に</p>
+        <span class="pn">スタンダード</span><span class="pr">STANDARD</span>
+        <p class="who">取れる戸籍をすべて集め、<br>家の物語まで読み解く本格プラン</p>
         <dl>
-          <dt>さかのぼる</dt><dd>4代前まで<small>ひいひいおじいさま・おばあさまの世代</small></dd>
-          <dt>お届けのかたち</dt><dd>和紙の家系図（A3）＋PDF<small>そのまま飾れる、品のある仕上がり</small></dd>
-          <dt>ご先祖さまのお話</dt><dd>解説書つき<small>家系図の見どころや時代背景を読みものに</small></dd>
-          <dt>お届けまで</dt><dd>1〜2ヶ月</dd>
-        </dl>
-      </div>
-      <div class="plan">
-        <span class="pn">つむぎ</span><span class="pr">TSUMUGI</span>
-        <p class="who">もっと深く、<br>ご先祖さまに会いたい方に</p>
-        <dl>
-          <dt>さかのぼる</dt><dd>5〜7代前まで<small>江戸の終わりごろ、150〜200年前の世代</small></dd>
-          <dt>お届けのかたち</dt><dd>和紙の家系図（A3）＋PDF</dd>
-          <dt>ご先祖さまのお話</dt><dd>解説書＋Zoomで解説30分＋短い動画<small>つっちーが直接、ご先祖さまの物語をお話しします</small></dd>
+          <dt>さかのぼる</dt><dd>5〜7代前まで<small>江戸後期（150〜200年前）が目安。直系＋曽祖父母の兄弟姉妹まで</small></dd>
+          <dt>お届けのかたち</dt><dd>高級和紙に印刷し、A3証書ファイルで<small>データ納品（戸籍原本の写し付き）</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>解説書＋ポイント解説（Zoom 約90分）<small>ご先祖さまの動画（約1分半）つき</small></dd>
           <dt>お届けまで</dt><dd>2〜3ヶ月</dd>
         </dl>
       </div>
+      <div class="plan">
+        <span class="pn">継承</span><span class="pr">HERITAGE</span>
+        <p class="who">家の「しるし」と「物語」を添えて、<br>次の代へ手渡したい方に</p>
+        <dl>
+          <dt>内容</dt><dd>スタンダードプランの内容すべて</dd>
+          <dt>家紋</dt><dd>家紋を額装してお届け<small>わからない場合は一緒にお探しします。見つからない場合は、ご先祖さまの本籍地を記した古地図を額装します</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>ヒストリー動画（約3分）<small>名前・土地・時代をつなぐ映像。法事の場でも流せます</small></dd>
+          <dt>お届けまで</dt><dd>3〜4ヶ月</dd>
+        </dl>
+      </div>
+      <div class="plan">
+        <span class="pn">家系図アート</span><span class="pr">ART</span>
+        <p class="who">筆で一文字ずつ書き上げる、<br>一点ものの家系図を飾りたい方に</p>
+        <dl>
+          <dt>さかのぼる</dt><dd>5〜7代前まで<small>戸籍の取り寄せから調査まで</small></dd>
+          <dt>お届けのかたち</dt><dd>畳一枚分の和紙に、作家が筆で直筆<small>額に入れて、そのまま飾れる形で。データ納品（戸籍原本の写し付き）</small></dd>
+          <dt>ご先祖さまのお話</dt><dd>解説書＋ポイント解説（Zoom 約90分）</dd>
+          <dt>お届けまで</dt><dd>3〜4ヶ月</dd>
+        </dl>
+      </div>
     </div>
 
-    <table class="ptable">
-      <thead><tr><th></th><th>はじまり</th><th>ひもとき</th><th>つむぎ</th></tr></thead>
-      <tbody>
-        <tr><th>戸籍の取り寄せ</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><th>さかのぼる代</th><td>4代前</td><td>4代前</td><td><b>5〜7代前</b></td></tr>
-        <tr><th>PDFの家系図</th><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><th>和紙の家系図</th><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><th>解説書</th><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><th>Zoomで解説</th><td class="n">—</td><td class="n">—</td><td class="y">●</td></tr>
-        <tr><th>ご先祖さま動画</th><td class="n">—</td><td class="n">—</td><td class="y">●</td></tr>
-      </tbody>
-    </table>
-
-    <div class="art">
-      <span class="pn">家系図アート</span><span class="pr">　特別なひと品</span>
-      <p>畳一枚分の和紙に、作家が筆で一文字ずつ書き上げる、一点ものの家系図。額に入れて、そのまま飾れる形でお届けします。</p>
-      <ul><li>5〜7代前までさかのぼる</li><li>解説書＋Zoomで解説（約90分）</li><li>お届けまで3〜4ヶ月</li></ul>
-    </div>
-
-    <p class="pnote">料金は、公式LINEでご案内しています。<br>どれにするか迷ったら、LINEで「プランを相談したい」と送ってください。</p>
+    <p class="pnote">料金は、公式LINEでご案内しています。<br>どれにするか迷ったら、LINEで「プランを相談したい」と送ってください。<br>役所の手数料・郵送費は実費です。戸籍の残り方によって、たどれる代数やお届け時期が前後することがあります。</p>
     <div style="margin-top:20px"><a class="btn btn-green" href="https://lin.ee/xJ1k4d9" target="_blank" rel="noopener">プランと料金をLINEで見る</a></div>
   </div>
 </section>
