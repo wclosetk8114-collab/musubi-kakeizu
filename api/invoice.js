@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { SITE, PLANS } = require('./_lib');
+const CO = require('./_company');
 
 /** 請求書。申込みのときに署名つきのリンクを作り、開くとその場で請求書を表示する（印刷→PDF保存できる）。
  *  中身はリンクに入っていて、署名が合わないと表示しない（金額や宛名を書きかえられないように）。 */
@@ -32,12 +33,12 @@ const yen = (n) => n.toLocaleString('ja-JP');
 
 function render(o) {
   const net = NET[o.plan], tax = Math.round(net * 0.1), total = net + tax;
-  const issued = new Date(o.at), due = new Date(o.at + 14 * 86400e3);
+  const issued = new Date(o.at), due = new Date(o.at + 7 * 86400e3);
   const to = o.c
     ? `${esc(o.c)}<small>${o.t ? esc(o.t) + '　' : ''}${esc(o.n)} 様</small>`
     : `${esc(o.n)} 様`;
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>請求書 ${esc(o.no)}｜結び 家系図</title>
+<title>請求書 ${esc(o.no)}｜${CO.BRAND}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap">
 <style>
 @page{size:A4;margin:0}
@@ -69,7 +70,7 @@ td{border:1px solid #CBBF9F;padding:2.6mm}td.n{text-align:right;white-space:nowr
  <div><div class="to">${to}</div><p style="margin:4mm 0 0;font-size:9.5pt">下記のとおりご請求申し上げます。</p></div>
  <div class="meta">請求書番号：${esc(o.no)}<br>発行日：${jst(issued)}<br>お支払い期限：${jst(due)}</div>
 </div>
-<div class="from"><b>結び 家系図</b><br>代表　土屋 千穂<br>〒213-0023 神奈川県川崎市高津区子母口354-2<br>エゴステライバ 101<br>w.closet.k8114@gmail.com</div>
+<div class="from"><b>${CO.NAME}</b><br>${CO.BRAND}<br>${CO.REP_TITLE}　${CO.REP}<br>〒${CO.ZIP} ${CO.ADDRESS}<br>${CO.EMAIL}</div>
 <div class="total"><span>ご請求金額</span><b>¥${yen(total)}-</b><small>（税込）</small></div>
 <table>
 <tr><th style="width:52%">品目</th><th>数量</th><th>単価（税別）</th><th>金額（税別）</th></tr>
@@ -83,7 +84,7 @@ td{border:1px solid #CBBF9F;padding:2.6mm}td.n{text-align:right;white-space:nowr
 </table>
 <div class="box"><h3>お振込先</h3>ゆうちょ銀行　〇〇八（ゼロゼロハチ）支店<br>普通　2311733<br>口座名義：ツチヤ　チホ<br>
 <small>※恐れ入りますが、お振込手数料はご負担頂きますようお願い申し上げます。</small></div>
-<div class="foot">・お振込みを確認しだい、委任状と返信用封筒をお送りし、調査を開始します。</div>
+<div class="foot">・お振込みを確認しだい、委任状と返信用封筒をお送りし、調査を開始します。<br>・ご契約内容は、お申込み時に同意いただいた「家系図作成業務委託契約書」のとおりです。</div>
 </div></body></html>`;
 }
 
@@ -100,3 +101,5 @@ module.exports = async (req, res) => {
   res.end(render(o));
 };
 module.exports.invoiceUrl = invoiceUrl;
+module.exports.NET = NET;
+module.exports.DESC = DESC;

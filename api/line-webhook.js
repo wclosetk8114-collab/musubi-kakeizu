@@ -42,17 +42,20 @@ async function linkApplication(ev, userId, code, t) {
   const key = (info && info.plan) || Object.keys(PLANS).sort((a, b) => PLANS[b].name.length - PLANS[a].name.length).find((k) => t.includes(PLANS[k].name));
   const plan = key && PLANS[key];
   const msgs = [{ type: 'text', text: `${nm ? nm.trim() + 'さま\n' : ''}LINEのご登録ありがとうございます。\nお申込み（申込番号 ${code}）とこのLINEがつながりました。\n\nこの先のご案内（お支払いの確認・委任状・進み具合）は、このLINEでお送りします。` }];
-  if (plan && card) {
+  const ct = (t.match(/https:\/\/\S+\/api\/contract\?\S+/) || [])[0];
+  if (ct) {
+    msgs.push({ type: 'template', altText: '契約書をご確認ください', template: { type: 'buttons', text: '最後に、契約書をご確認ください。同意いただくと、その場でお支払いのご案内（カードの決済ページ／請求書）が表示されます。', actions: [{ type: 'uri', label: '契約書を確認する', uri: ct }] } });
+  } else if (plan && card) {
     const u = new URL(plan.link);
     u.searchParams.set('client_reference_id', userId);
-    msgs.push({ type: 'template', altText: 'お支払いはこちら', template: { type: 'buttons', text: `${plan.name}\n${plan.price}\nまだお支払いがお済みでない方は、こちらからどうぞ。`.slice(0, 160), actions: [{ type: 'uri', label: 'お支払いへ進む', uri: u.toString() }] } });
+    msgs.push({ type: 'template', altText: 'お支払いはこちら', template: { type: 'buttons', text: `${plan.name}\n${plan.price}\nまだお支払いがお済みでない方は、お申込みから1週間以内にこちらからお支払いください。`.slice(0, 160), actions: [{ type: 'uri', label: 'お支払いへ進む', uri: u.toString() }] } });
   } else if (!card) {
     const inv = (t.match(/https:\/\/\S+\/api\/invoice\?\S+/) || [])[0];
-    if (inv) msgs.push({ type: 'template', altText: '請求書をお送りします', template: { type: 'buttons', text: '請求書をお送りします。お支払い期限は発行日から2週間です。お振込みが確認できしだい、委任状をお送りします。', actions: [{ type: 'uri', label: '請求書を開く', uri: inv }] } });
+    if (inv) msgs.push({ type: 'template', altText: '請求書をお送りします', template: { type: 'buttons', text: '請求書をお送りします。お支払い期限は発行日から1週間です。お振込みが確認できしだい、委任状をお送りします。', actions: [{ type: 'uri', label: '請求書を開く', uri: inv }] } });
     else msgs.push({ type: 'text', text: '請求書を、このLINEで2営業日以内にお送りします。お振込みが確認できしだい、委任状をお送りします。' });
   }
   await reply(ev.replyToken, msgs);
-  const todo = !plan ? '\n\n⚠ プランがわからず、お支払いボタンは送れていません。お支払いが済んでいなければ、決済リンクをLINEで送ってください。'
+  const todo = ct ? '' : !plan ? '\n\n⚠ プランがわからず、お支払いボタンは送れていません。お支払いが済んでいなければ、決済リンクをLINEで送ってください。'
     : (!card && !/api\/invoice/.test(t)) ? '\n\n⚠ 請求書のリンクはまだ送れていません。申込み通知の「▼お送りした請求書」のリンクを、このお客さまのLINEに送ってください。' : '';
   await notifyAdmin(`【LINEとつながりました】申込番号 ${code}\n${nm}${plan ? '／' + plan.name : ''}／${card ? 'カード' : '銀行振込'}\nLINEのID：${userId}${todo}`);
 }

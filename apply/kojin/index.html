@@ -93,8 +93,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     <fieldset>
       <legend>お支払い方法</legend>
       <div class="choice">
-        <label><input type="radio" name="pay" value="card" checked><div><b>クレジットカード（一括・分割）</b><span>送信後すぐにお支払いいただけます。分割をご希望の場合は、お支払いのあとにカード会社の「あとから分割」をご利用ください。</span></div></label>
-        <label><input type="radio" name="pay" value="invoice"><div><b>銀行振込</b><span>送信後すぐに、お振込先を書いた請求書をお出しします。お支払い期限は発行日から2週間です。</span></div></label>
+        <label><input type="radio" name="pay" value="card" checked><div><b>クレジットカード（一括・分割）</b><span>送信後すぐにお支払いいただけます（お申込みから1週間以内にお支払いください）。分割をご希望の場合は、お支払いのあとにカード会社の「あとから分割」をご利用ください。</span></div></label>
+        <label><input type="radio" name="pay" value="invoice"><div><b>銀行振込</b><span>送信後すぐに、お振込先を書いた請求書をお出しします。お支払い期限は発行日から1週間です。</span></div></label>
       </div>
     </fieldset>
     <fieldset>
@@ -104,7 +104,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       <p class="note">どなたかのご紹介でお知りになった方は、その方のお名前をご記入ください。紹介コード（P-からはじまる6文字）をお持ちの方は、あわせてご記入ください。ご紹介者からのリンクで来られた場合は、はじめから入っています。</p>
     </fieldset>
     <label class="f">ご要望・気になること<span class="opt">任意</span><textarea id="note" name="note"></textarea></label>
-    <label class="agree"><input type="checkbox" id="agree" name="agree"><span>ご入力いただいた情報は、家系図の作成と、戸籍の取り寄せのためだけに使います。この取り扱いと、<a href="/tokushoho/" target="_blank">特定商取引法に基づく表記</a>（キャンセル・返金の条件）に同意します。</span></label>
+    <label class="agree"><input type="checkbox" id="agree" name="agree"><span>ご入力いただいた情報は、家系図の作成と、戸籍の取り寄せのためだけに使います。この取り扱いと、<a href="/tokushoho/" target="_blank">特定商取引法に基づく表記</a>（キャンセル・返金の条件）に同意します。<br><b style="color:#8A2E1E">お申込み後のキャンセル・返金はできません。</b>お支払いは、カード・お振込みともにお申込みから1週間以内にお願いします。</span></label>
     <button type="submit" id="send">この内容で申し込む</button>
     <p class="err" id="err" role="alert"></p>
   </form>
@@ -154,6 +154,10 @@ f.addEventListener('submit',async e=>{
     try{localStorage.setItem('musubi.ininjo',JSON.stringify({name:d.name,kana:d.kana,zip:d.zip,phone:d.phone,address:d.address,honseki:d.honseki,line:d.line,parents:d.parents}));}catch(e){}
     f.hidden=true;document.getElementById('done').hidden=false;
     const txt=document.getElementById('doneText');
+    if(j.contractUrl){const c=document.getElementById('payBtn');c.textContent='契約書を確認して同意する';c.href=j.contractUrl;c.hidden=false;
+      txt.innerHTML='お申込みありがとうございます。<br><b>最後に、契約書をご確認ください。</b>同意いただくと、その場でお支払いのご案内が表示されます。';
+      if(!j.linked&&j.lineUrl){document.getElementById('code').textContent=j.code;document.getElementById('lineAdd').href=j.lineAdd;const ls=document.getElementById('lineSend');ls.href=j.lineUrl;ls.textContent='LINEでも契約書を受け取る';document.getElementById('lineLead').innerHTML='下のボタンを押すとLINEが開きます。<b>入っているメッセージをそのまま送信</b>すると、LINEに契約書のリンクが届きます。このあとのご連絡も、すべてLINEで行います。';document.getElementById('lineBox').hidden=false;}
+      scrollTo({top:0,behavior:'smooth'});return;}
     if(!j.linked&&j.lineUrl){
       txt.textContent='ありがとうございます。';
       document.getElementById('code').textContent=j.code;
@@ -167,7 +171,7 @@ f.addEventListener('submit',async e=>{
       if(/iPhone|iPad|Android/i.test(navigator.userAgent)){setTimeout(function(){location.href=j.lineUrl;},1500);}
     }
     else if(j.payUrl){txt.textContent='LINEにもお支払いのご案内をお送りしました。下のボタンからもお支払いいただけます。';const a=document.getElementById('payBtn');a.href=j.payUrl;a.hidden=false;}
-    else{txt.textContent='LINEにも請求書をお送りしました。お支払い期限は発行日から2週間です。お振込みが確認できしだい、委任状をお送りします。';if(j.invUrl){const b=document.getElementById('invBtn');b.href=j.invUrl;b.hidden=false;}}
+    else{txt.textContent='LINEにも請求書をお送りしました。お支払い期限は発行日から1週間です。お振込みが確認できしだい、委任状をお送りします。';if(j.invUrl){const b=document.getElementById('invBtn');b.href=j.invUrl;b.hidden=false;}}
     scrollTo({top:0,behavior:'smooth'});
   }catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent='この内容で申し込む';}
 });

@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const { halfActive, makeCode, LINE_ID, LINE_ADD, PLANS, ININJO, TIMEREX, rawBody, readToken, push, notifyAdmin } = require('./_lib');
 
-const { invoiceUrl } = require('./invoice');
+const { contractUrl } = require('./contract');
 const { srcLabel } = require('./_src');
 const LABEL = { name: 'お名前', kana: 'ふりがな', company: '会社名', title: '役職', phone: '電話番号', email: 'メール', zip: '郵便番号', address: '住所', honseki: '本籍地（わかる範囲）', parents: 'ご両親のお名前', line: '調べたい家系', pay: 'お支払い方法', note: 'ご要望', referrer: 'ご紹介者', ref: '紹介コード' };
 
@@ -59,7 +59,10 @@ module.exports = async (req, res) => {
     payUrl = u.toString();
   }
 
-  const invUrl = card ? null : invoiceUrl({ no: code, plan: d.plan, company: String(d.company || '').trim(), title: String(d.title || '').trim(), name: String(d.name).trim() });
+  // 申込みのあとは、まず契約書。同意すると、その場でカードの決済ページか請求書が出る（api/contract.js）
+  const ctUrl = contractUrl({ no: code, plan: d.plan, pay: card ? 'card' : 'invoice', ref: userId || code, email: String(d.email || '').trim(),
+    name: String(d.name).trim(), kana: String(d.kana || '').trim(), company: String(d.company || '').trim(), title: String(d.title || '').trim(),
+    zip: String(d.zip || '').trim(), address: String(d.address || '').trim(), phone: String(d.phone || '').trim() });
 
   const summary = Object.keys(LABEL)
     .filter((k) => String(d[k] || '').trim())
@@ -72,24 +75,20 @@ module.exports = async (req, res) => {
   const refCode = String(d.ref || '').trim().toUpperCase();
   const refLine = (String(d.referrer||'').trim() || refCode)
     ? `\n★紹介あり：${String(d.referrer||'').trim()}${refCode ? ' / ' + refCode : ''}` : '';
-  await notifyAdmin(`【新しいお申込み】申込番号 ${code}${refLine}${srcLine}\nプラン：${plan.name} ${plan.price}\n${summary}\nLINE連携：${userId ? 'あり' : 'なし'}\n\n▼委任状の印刷：${ININJO}\n（「運営用」の欄にこの通知を貼り付けると、自動で入ります）${invUrl ? '\n\n▼お送りした請求書：' + invUrl : ''}`);
+  await notifyAdmin(`【新しいお申込み】申込番号 ${code}${refLine}${srcLine}\nプラン：${plan.name} ${plan.price}\n${summary}\nLINE連携：${userId ? 'あり' : 'なし'}\n\n▼委任状の印刷：${ININJO}\n（「運営用」の欄にこの通知を貼り付けると、自動で入ります）\n\n▼お送りした契約書（同意前）：${ctUrl}\n（お客さまが同意すると「契約が成立しました」の通知が届きます）`);
 
   // 紹介の台帳に残す。入金の確認と紹介料の計算は、運営コンソールの「紹介料」で行う
   await logReferral(refCode, d.plan, d.name, d.email);
 
   if (userId) {
     const msgs = [{ type: 'text', text: `${String(d.name).trim()}さま\nお申込みありがとうございます。\n\nプラン：${plan.name}\n金額：${plan.price}` }];
-    if (card) {
-      msgs.push({ type: 'template', altText: 'お支払いはこちら', template: { type: 'buttons', text: 'こちらからカードでお支払いいただけます。お支払いが確認できしだい、委任状をお送りします。', actions: [{ type: 'uri', label: 'お支払いへ進む', uri: payUrl }] } });
-    } else {
-      msgs.push({ type: 'template', altText: '請求書をお送りします', template: { type: 'buttons', text: '請求書をお送りします。お支払い期限は発行日から2週間です。お振込みが確認できしだい、委任状をお送りします。', actions: [{ type: 'uri', label: '請求書を開く', uri: invUrl }] } });
-    }
+    msgs.push({ type: 'template', altText: '契約書をご確認ください', template: { type: 'buttons', text: '最後に、契約書をご確認ください。同意いただくと、その場でお支払いのご案内（カードの決済ページ／請求書）が表示されます。', actions: [{ type: 'uri', label: '契約書を確認する', uri: ctUrl }] } });
     await push(userId, msgs);
   }
   let lineUrl = null;
   if (!userId) {
-    const msg = `【申込番号】${code}\nお名前：${String(d.name).trim()}\nプラン：${plan.name}\nお支払い：${card ? 'カード' : '銀行振込'}${invUrl ? '\n請求書：' + invUrl : ''}`;
+    const msg = `【申込番号】${code}\nお名前：${String(d.name).trim()}\nプラン：${plan.name}\nお支払い：${card ? 'カード' : '銀行振込'}\n契約書：${ctUrl}`;
     lineUrl = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(msg)}`;
   }
-  res.status(200).json({ ok: true, payUrl, linked: !!userId, code, lineUrl, lineAdd: LINE_ADD, invUrl });
+  res.status(200).json({ ok: true, payUrl: null, linked: !!userId, code, lineUrl, lineAdd: LINE_ADD, invUrl: null, contractUrl: ctUrl });
 };
