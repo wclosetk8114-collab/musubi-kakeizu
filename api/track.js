@@ -49,7 +49,17 @@ async function funnel(days) {
   }
   const sortObj = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
   for (const x of Object.values(lp)) x.src = sortObj(x.src);
-  return { days, visitors: Object.keys(byV).length, firstEventAt: rows.find((r) => r.e) ? new Date(rows.find((r) => r.e).t).toISOString() : null,
+  // 公式LINEの友だち追加（line-webhook が残している記録）
+  const line = {}; let lineTotal = 0, blocked = 0;
+  try {
+    const users = await require('./_store').listUsers();
+    for (const u of users) {
+      if (!u.followedAt) continue;
+      const day = jstDay(new Date(u.followedAt).getTime());
+      if (day >= list.at(-1)) { line[day] = (line[day] || 0) + 1; lineTotal++; if (u.blocked) blocked++; }
+    }
+  } catch (e) { console.error('funnel line', String(e).slice(0, 200)); }
+  return { days, lineFollows: { total: lineTotal, blockedSince: blocked, perDay: Object.fromEntries(Object.entries(line).sort()) }, visitors: Object.keys(byV).length, firstEventAt: rows.find((r) => r.e) ? new Date(rows.find((r) => r.e).t).toISOString() : null,
     perDay: Object.fromEntries(Object.entries(perDay).sort()), referrers: sortObj(ref),
     pages: Object.fromEntries(Object.entries(lp).sort((a, b) => b[1].visitors - a[1].visitors)) };
 }
