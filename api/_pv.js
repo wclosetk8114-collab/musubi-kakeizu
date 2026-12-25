@@ -36,6 +36,7 @@ async function readDay(day) {
 
 /** 1日分のまとめ：ページごとの { visitors: [訪問者ID], views: 表示回数 } */
 function summarize(rows) {
+  rows = rows.filter((r) => !r.e); // スクロール・クリックの記録は数えない
   const pages = {};
   for (const r of rows) {
     const n = pageName(r.p);
